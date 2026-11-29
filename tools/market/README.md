@@ -14,6 +14,8 @@
 | `data/processed/` | 가공 결과 CSV (UTF-8 BOM, 엑셀에서 바로 열림) |
 | `charts/` | 차트 PNG (덱 컬러, Pretendard) |
 | `revenue_model.py` | 은행 수익과 비용 추산 (입력값은 `data/unit_economics_inputs.csv`, 결론은 `docs/contest-2bank-revenue-model.md`) |
+| `data/unit_economics_inputs.csv` | 수익, 비용 입력값. `kind` 칸: 출처(그 대상의 공개 숫자), 빌려씀(다른 대상의 숫자를 대신 씀), 가정(팀이 정한 값) |
+| `data/processed/sensitivity.csv` | 빌려쓴 값과 가정을 하나씩 바꿨을 때 손익분기 변화 |
 | `paycheck_market_model.py` | 은행 수익 1차 추정. `revenue_model.py`로 대체됨, 기록용으로만 남김 |
 
 실행: `python3 tools/market/analysis.py` (matplotlib, Pretendard 폰트 필요)
