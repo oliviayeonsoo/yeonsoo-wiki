@@ -51,3 +51,15 @@ remit_move,50 / 100,%,가정,외국인 직원이 급여 통장과 송금을 이 
 cost_stress,10,배,가정,"비용 민감도 배수 (마케팅, 상담, 보안 심의, 기능점수 보정계수를 못 넣은 만큼)",가정,
 fp_adjust,1.0,배,가정,"기능점수 보정계수 (규모, 연계, 보안 등. 공개 값을 못 찾음)",가정,
 cd91,3.34,%,출처,CD 91일물 금리 (2026.11.5). 민감도에서 예금 가치를 시장금리로 칠 때만 씀,보험연구원 주간 금융시장 지표,https://kiri.or.kr/report/downloadFile.do?docId=898189
+e9_top5_share,64.7,%,출처,"E-9 상위 5개 국적(네팔, 캄보디아, 베트남, 인도네시아, 미얀마) 비중. 국적별 인원은 data/processed/e9_by_nationality.csv",고용행정통계 외국인근로자 근무현황 국가별-일반외국인 (2026년 3분기),https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=030020020
+kbank_direct_countries,19,개국,출처,"케이뱅크 해외계좌송금(3,500원, 환율 50% 우대) 가능 국가. E-9 상위 10개국은 없음. 나머지는 머니그램(70개국, 4달러, 우대 없음)",케이뱅크 해외송금 안내 (2026.4.21 심의),https://www.kbanknow.com/web/product/service/overseas-transfer
+kakao_remit_partner,한패스,,출처,"카카오뱅크 외국인 통장의 해외송금은 한패스 제휴 (약 200개국, 주요국 수수료 무료). 직접 계좌송금은 주로 선진국 22개국(2022 기준)",시대일보 2026.10.12; 톱데일리 2026.11.27; 파이낸셜뉴스 2022.12.19,https://www.sidae.com/article/2026101212380829841 ; https://www.topdaily.kr/articles/113155
+hanpass_remit_rev,529,억원/년,출처,"한패스 디지털송금솔루션 매출 (2025, 전체 매출의 79.6%)",한패스 2025 실적 정리 (PMSTORYHUB),https://pmstoryhub.com/hanpass-earnings-analysis-2026/
+hanpass_volume,29490,억원/년,출처,한패스 연간 송금 취급액 (시장점유율 16.3%. 기사에 연도 표기 없음. 상장 전 2026.3 기사라 2025년으로 봄),팝콘뉴스 2026.3.4,http://www.popcornnews.net/news/articleView.html?idxno=113995
+hanpass_share,16.3,%,출처,한패스 소액해외송금 시장점유율 (같은 기사. 회사 자체 추산 22%는 쓰지 않음),팝콘뉴스 2026.3.4,http://www.popcornnews.net/news/articleView.html?idxno=113995
+ni_kakao_2025,4803,억원,출처,카카오뱅크 2025년 당기순이익,더팩트 2026.2,https://news.tf.co.kr/read/economy/2289223.htm
+cust_kakao_2025,2670,만명,출처,카카오뱅크 2025년 말 고객 수,더팩트 2026.2,https://news.tf.co.kr/read/economy/2289223.htm
+ni_kbank_2025,1126,억원,출처,케이뱅크 2025년 당기순이익,더팩트 2026.3,https://news.tf.co.kr/read/economy/2305364.htm
+cust_kbank_2025,1553,만명,출처,케이뱅크 2025년 말 고객 수,더팩트 2026.3,https://news.tf.co.kr/read/economy/2305364.htm
+partner_share,0.1 / 0.3,%,가정,제휴 송금에서 은행 몫 (송금액 대비). 공개 값이 없어 손익분기에 필요한 몫을 따로 계산,가정,
+indiv_site_share,100 / 50,%,가정,고용허가제 사업장 중 개인사업자 비중 (인터넷은행은 개인사업자만 받음). 공개 값을 못 찾아 50%일 때를 함께 봄,가정,

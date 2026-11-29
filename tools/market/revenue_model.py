@@ -75,10 +75,16 @@ fp = sum(W[t] for t, _ in FUNCS) * v('fp_adjust')
 dev_cost_base = fp * v('fp_unit_price')
 dev_cost = dev_cost_base * (1 + v('profit_cap') / 100)          # 이윤 상한까지 붙인 값 (비싼 쪽)
 
-TIERS = ['A', 'B', 'C_half', 'C_max', 'C_max_e9']
+TIERS = ['A', 'B', 'C_p01', 'C_p03', 'C_top5', 'C_all', 'C_all_max', 'C_all_max_e9']
 DESC = dict(A='급여 계좌 예치 − 알림톡, 번역 (기능을 쓰면 반드시 생김)', B='A + 새 사업자 고객 대출 (대손비용 뺀 값)',
-            C_half='B + 외국인 직원 절반이 급여 통장과 송금을 옮김', C_max='B + 외국인 직원 전부가 옮김 (최대치)',
-            C_max_e9='C 최대치와 같되 송금액을 E-9 기준으로')
+            C_p01='B + 직원 절반이 옮김, 송금은 제휴사 경유 (은행 몫 송금액의 0.1%)',
+            C_p03='B + 직원 절반이 옮김, 송금은 제휴사 경유 (은행 몫 0.3%)',
+            C_top5='B + 직원 절반이 옮김, 은행이 상위 5개국 직접 송금 경로를 엶 (나머지 국가는 수익 0)',
+            C_all='B + 직원 절반이 옮김, 모든 국가를 은행이 직접 보냄 (지금 은행 요금 기준)',
+            C_all_max='B + 직원 전부가 옮김, 모든 국가 직접 (최대치)',
+            C_all_max_e9='최대치와 같되 송금액을 E-9 기준으로')
+TOP5 = v('e9_top5_share') / 100
+MOVE = 0.5   # C 단계에서 송금과 급여 통장을 옮기는 직원 비율 (가정)
 
 
 # ---------------- 3. 계산 ----------------
@@ -105,10 +111,23 @@ def run(P):
                     cost=-P['per_site'] * cost_pw)
         A = site['payroll_float'] + site['cost']
         B = A + site['loan']
-        tiers = dict(A=A, B=B, C_half=B + 0.5 * P['per_site'] * sum(rev_w.values()),
-                     C_max=B + P['per_site'] * sum(rev_w.values()), C_max_e9=B + P['per_site'] * sum(rev_w_e9.values()))
+        ps, dep = P['per_site'], rev_w['deposit']
+        direct = rev_w['fx'] + rev_w['fee']                              # 은행이 직접 보낼 때 직원 1명 송금 수익
+        tiers = dict(A=A, B=B,
+                     C_p01=B + MOVE * ps * (dep + 0.001 * remit_pw),
+                     C_p03=B + MOVE * ps * (dep + 0.003 * remit_pw),
+                     C_top5=B + MOVE * ps * (dep + TOP5 * direct),
+                     C_all=B + MOVE * ps * (dep + direct),
+                     C_all_max=B + ps * (dep + direct),
+                     C_all_max_e9=B + ps * sum(rev_w_e9.values()))
+        # 제휴 송금에서 유지관리비를 덮는 데 필요한 은행 몫 (사업장 N곳, 직원 절반이 옮길 때)
+        need = {}
+        for N in (200, 500):
+            s_ = (maint / N - B - MOVE * ps * dep) / (MOVE * ps * remit_pw)
+            need[N] = max(s_, 0.0)
         out[b] = dict(dep_margin=dep_m, loan_margin=loan_m, bal_w=bal_w, rev_w=rev_w, rev_w_e9=rev_w_e9, cost_pw=cost_pw,
-                      site=site, tiers=tiers, breakeven={t: maint / x for t, x in tiers.items()})
+                      site=site, tiers=tiers, breakeven={t: maint / x for t, x in tiers.items()},
+                      direct_rate=direct / remit_pw, need_share=need)
     return dict(banks=out, maint=maint, remit_pw=remit_pw, tx_pw=tx_pw, freq=freq, fx_net=fx_net, e9_wage=e9_wage, e9_remit=e9_remit, cost_pw=cost_pw)
 
 
@@ -127,6 +146,18 @@ for t, x in R['banks']['카카오뱅크']['tiers'].items():
     scen[f'profit_{t}'] = scen_sites * x - R['maint']
     scen[f'payback_years_{t}'] = dev_cost / scen[f'profit_{t}'] if scen[f'profit_{t}'] > 0 else float('inf')
 
+for b in BANK_NAMES:
+    s_ = R['banks'][b]
+    s_['need_share_scen'] = max((R['maint'] / scen_sites - s_['tiers']['B'] - MOVE * BASE['per_site'] * s_['rev_w']['deposit'])
+                                / (MOVE * BASE['per_site'] * R['remit_pw']), 0.0)
+
+# 교차검증: 고객 1명이 은행에 주는 연 순이익 (2025, 위에서 내려온 값)
+NI = {'카카오뱅크': v('ni_kakao_2025') * 1e8 / (v('cust_kakao_2025') * MAN), '케이뱅크': v('ni_kbank_2025') * 1e8 / (v('cust_kbank_2025') * MAN)}
+xcheck = {b: dict(ni_per_cust=NI[b], site_half=NI[b] * (1 + MOVE * BASE['per_site']), site_all=NI[b] * (1 + BASE['per_site']),
+                  bottom_up_half=R['banks'][b]['tiers']['C_all'], bottom_up_p01=R['banks'][b]['tiers']['C_p01']) for b in BANK_NAMES}
+MTO_TAKE = v('hanpass_remit_rev') / v('hanpass_volume')           # 한패스 송금 매출 ÷ 송금액
+MTO_MARKET = v('hanpass_volume') / (v('hanpass_share') / 100)    # 소액해외송금 시장 (억 원)
+
 # ---------------- 4. 민감도: 빌려쓴 값과 가정을 하나씩 바꿔 본다 (카카오뱅크, 유지관리 15%) ----------------
 def alt(**kw):
     P = copy.deepcopy(BASE); P.update(kw); return P
@@ -141,9 +172,9 @@ SENS = [  # (항목, 종류, 기본값, 바꾼 값, 바꾼 입력, 보는 단계
     ('개인사업자 대손비용률', '가정', '1.40% (연체율 배수로 키움)', '0.54% (공개된 전체 값)', alt(credit_cost=cc_all), 'B'),
     ('신규 사업자 대출', '가정', '평균의 100%', '평균의 50%', alt(new_biz_loan=0.5), 'B'),
     ('비용 (보정계수, 마케팅 등)', '가정', '1배', '2배', alt(cost_mult=2), 'B'),
-    ('송금 환율 우대', '빌려씀', '50%', '80%', alt(fx_discount=0.8), 'C_half'),
-    ('송금 횟수 대표값', '가정', '12회 / 6회', '12회 / 1회', alt(freq_rep=(12, 1)), 'C_half'),
-    ('E-9 임금 300만 원 이상 대표값', '가정', '350만 원', '300만 원', alt(e9_rep=(150, 250, 300)), 'C_max_e9'),
+    ('송금 환율 우대', '빌려씀', '50%', '80%', alt(fx_discount=0.8), 'C_top5'),
+    ('송금 횟수 대표값', '가정', '12회 / 6회', '12회 / 1회', alt(freq_rep=(12, 1)), 'C_top5'),
+    ('E-9 임금 300만 원 이상 대표값', '가정', '350만 원', '300만 원', alt(e9_rep=(150, 250, 300)), 'C_all_max_e9'),
 ]
 sens_rows = []
 for name, kind, b0, b1, P, t in SENS:
@@ -182,7 +213,23 @@ with open(os.path.join(OUT, 'breakeven.csv'), 'w', newline='', encoding='utf-8-s
 with open(os.path.join(OUT, 'sensitivity.csv'), 'w', newline='', encoding='utf-8-sig') as f:
     wr = csv.writer(f); wr.writerow(['항목', '종류', '기본값', '바꾼 값', '보는 단계', '손익분기(기본)', '손익분기(바꾼 값)', '변화(%)'])
     wr.writerows(sens_rows)
-json.dump(dict(base={k_: (x if not isinstance(x, tuple) else list(x)) for k_, x in BASE.items()}, result=R, scenario=scen,
+with open(os.path.join(OUT, 'remittance_paths.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+    wr = csv.writer(f)
+    wr.writerow(['은행', '송금 경로', '직원 1명 연 송금 수익(원)', '송금액 대비', '사업장 1곳 연수익(원, 직원 절반 이동)', '손익분기 사업장(유지관리 15%)'])
+    for b in BANK_NAMES:
+        s_ = R['banks'][b]
+        for t, name, rw in [('C_p01', '제휴, 은행 몫 0.1%', 0.001 * R['remit_pw']), ('C_p03', '제휴, 은행 몫 0.3%', 0.003 * R['remit_pw']),
+                            ('C_top5', '직접, 상위 5개국만', TOP5 * (s_['rev_w']['fx'] + s_['rev_w']['fee'])),
+                            ('C_all', '직접, 모든 국가', s_['rev_w']['fx'] + s_['rev_w']['fee'])]:
+            wr.writerow([b, name, round(rw), f'{rw / R["remit_pw"] * 100:.2f}%', round(s_['tiers'][t]), round(s_['breakeven'][t])])
+    wr.writerow([]); wr.writerow(['참고', '한패스 송금 매출 ÷ 송금액 (2025)', '', f'{MTO_TAKE * 100:.2f}%', '', ''])
+with open(os.path.join(OUT, 'customer_value_check.csv'), 'w', newline='', encoding='utf-8-sig') as f:
+    wr = csv.writer(f)
+    wr.writerow(['은행', '고객 1명 연 순이익(원, 2025)', '사업장 1곳: 사장님 + 직원 절반', '사업장 1곳: 사장님 + 직원 전부', '아래에서 쌓은 값: 제휴 0.1%', '아래에서 쌓은 값: 직접 모든 국가'])
+    for b, x in xcheck.items():
+        wr.writerow([b, round(x['ni_per_cust']), round(x['site_half']), round(x['site_all']), round(x['bottom_up_p01']), round(x['bottom_up_half'])])
+json.dump(dict(base={k_: (x if not isinstance(x, tuple) else list(x)) for k_, x in BASE.items()}, result=R, scenario=scen, xcheck=xcheck,
+               mto_take=MTO_TAKE, mto_market=MTO_MARKET,
                fp=fp, n_funcs=len(FUNCS), dev_cost_base=dev_cost_base, dev_cost=dev_cost, indiv_2025=indiv_2025),
           open(os.path.join(OUT, 'revenue_model.json'), 'w'), ensure_ascii=False, indent=1, default=float)
 
@@ -215,13 +262,13 @@ for i, b in enumerate(BANK_NAMES):
 ax.set_yticks([0, 1]); ax.set_yticklabels(BANK_NAMES); ax.set_xlabel('고용허가제 사업장 1곳이 은행에 주는 연 수익 (만 원, 비용 빼기 전)')
 ax.set_xlim(0, max(sum(fn(R['banks'][b]) for _, fn in parts) for b in BANK_NAMES) / MAN * 1.3)
 ax.legend(frameon=False, ncol=3, loc='upper center', bbox_to_anchor=(0.5, -0.28), fontsize=9)
-ax.set_title(f'사업장 1곳(외국인 직원 {ps:.1f}명)이 은행에 주는 연 수익, 직원 전부가 옮길 때 (최대치)', loc='left', fontsize=13, fontweight='bold', color=NAVY)
+ax.set_title(f'사업장 1곳(외국인 직원 {ps:.1f}명)이 은행에 주는 연 수익, 직원 전부가 옮기고 모든 국가를 직접 보낼 때 (최대치)', loc='left', fontsize=13, fontweight='bold', color=NAVY)
 fig.savefig(os.path.join(CH, '6_unit_revenue.png'), dpi=200, bbox_inches='tight', facecolor='white'); plt.close(fig)
 
 # (7) 단계별 손익분기 사업장 수 vs 근거 기반 시나리오
-fig, ax = plt.subplots(figsize=(9, 4.6))
-show = ['A', 'B', 'C_half', 'C_max']
-labels = ['A: 급여 계좌 예치만', 'B: + 새 사업자 고객 대출', 'C: + 직원 절반이 송금 이동', 'C: + 직원 전부가 이동 (최대)']
+fig, ax = plt.subplots(figsize=(9.5, 5.2))
+show = ['A', 'B', 'C_p01', 'C_top5', 'C_all']
+labels = ['A: 급여 계좌 예치만', 'B: + 새 사업자 고객 대출', 'C: + 직원 절반, 제휴 송금 (은행 몫 0.1%)', 'C: + 직원 절반, 상위 5개국 직접', 'C: + 직원 절반, 모든 국가 직접']
 ys = np.arange(len(show))
 for j, (bnk, c) in enumerate(zip(BANK_NAMES, [NAVY, MID])):
     vals = [R['banks'][bnk]['breakeven'][t] for t in show]
@@ -230,7 +277,7 @@ for j, (bnk, c) in enumerate(zip(BANK_NAMES, [NAVY, MID])):
     for yy, val in zip(ys, vals):
         ax.text(val + 120, yy + off, f'{val:,.0f}곳 ({val / v("eps_sites") * 100:.1f}%)', va='center', fontsize=10)
 ax.axvline(scen_sites, color='#C9A800', lw=2, ls='--')
-ax.text(scen_sites - 100, 1.6, f'근거 기반 시나리오\n{scen_sites:,.0f}곳 (카카오뱅크)', ha='right', va='center', fontsize=10, color=NAVY)
+ax.text(scen_sites - 100, 2.0, f'근거 기반 시나리오\n{scen_sites:,.0f}곳 (카카오뱅크)', ha='right', va='center', fontsize=10, color=NAVY)
 ax.set_yticks(ys); ax.set_yticklabels(labels); ax.invert_yaxis()
 xmax = max(R['banks'][b]['breakeven']['A'] for b in BANK_NAMES)
 ax.set_xlim(0, max(xmax * 1.35, scen_sites * 1.15))
@@ -254,5 +301,10 @@ for b, s_ in R['banks'].items():
     print('  손익분기15', {t: pr(x) for t, x in s_['breakeven'].items()})
     print('  손익분기10', {t: pr(x) for t, x in R10['banks'][b]['breakeven'].items()}, '10배', {t: pr(x) for t, x in RX['banks'][b]['breakeven'].items()})
 print('시나리오', {k_: (round(x, 3) if abs(x) < 100 else pr(x)) for k_, x in scen.items()})
+for b in BANK_NAMES:
+    s_ = R['banks'][b]
+    print(b, '직접 송금 수익률', round(s_['direct_rate'] * 100, 3), '% | 필요 은행 몫', {N: round(x * 100, 3) for N, x in s_['need_share'].items()}, '시나리오', round(s_['need_share_scen'] * 100, 4))
+    print('  교차검증', {k_: pr(x) for k_, x in xcheck[b].items()})
+print('한패스 송금 마진', round(MTO_TAKE * 100, 2), '% | 소액송금 시장', pr(MTO_MARKET), '억')
 for r in sens_rows:
     print('민감도', r)
