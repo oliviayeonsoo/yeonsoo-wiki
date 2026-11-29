@@ -3,7 +3,14 @@
 ## 공모전 덱 (Figma Slides)
 
 대상 파일: https://www.figma.com/slides/DVCAPusMwJrTZW1ASKYeed (예전 파일 oHm56PVa1mzuVZtl0KqXN4 는 쓰지 않는다)
-배경 자료: `docs/contest-2bank.md`, `docs/contest-2bank-plan.md`, `docs/contest-2bank-differentiation.md`
+배경 자료: `docs/contest-2bank.md`, `docs/contest-2bank-plan.md`, `docs/contest-2bank-differentiation.md`, `docs/contest-2bank-market-sizing.md`
+
+### 0. 심사 관점 (2026.11.29 멘토링에서 확인)
+- 심사위원은 **투자심사역**이라고 생각하고 쓴다. 공모전이어도 창업 심사처럼 **사업성, 현실성, 실현 가능성**을 본다.
+- 진짜 고객은 사장님이 아니라 **은행**이다. 모든 장표와 답변에서 "은행이 왜 이걸 사야 하는가"를 숫자로 보여 준다.
+- 케이뱅크(소상공인 중심)와 카카오뱅크(개인사업자 중심)를 **둘 다** 만족시키는 적용안이 있어야 한다(시너지 배점).
+- 숫자는 공공데이터 등 출처가 분명한 것만 쓰고, 추정치는 가정과 계산식을 함께 적는다. 예시 값은 실제 데이터처럼 쓰지 않는다.
+- 피칭은 7분, 제출 자료와 별도의 피치덱으로 만든다. 숫자는 이유를 먼저 말하고 바로 뒤에 붙인다.
 
 ### 1. 도구
 - Figma MCP(`use_figma`)는 **읽기와 스크린샷 확인용**으로 쓴다.
