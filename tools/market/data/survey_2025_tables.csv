@@ -1,0 +1,66 @@
+table,row,col,value,unit,source,page
+employed_by_visa,비전문취업(E-9),2024.5,302,천명,press,24
+employed_by_visa,비전문취업(E-9),2025.5,321,천명,press,24
+employed_by_visa,방문취업(H-2),2024.5,62,천명,press,24
+employed_by_visa,방문취업(H-2),2025.5,54,천명,press,24
+employed_by_visa,전문인력(E-1~7),2024.5,65,천명,press,24
+employed_by_visa,전문인력(E-1~7),2025.5,82,천명,press,24
+employed_by_visa,유학생(D-2·D-4-1·D-4-7),2024.5,32,천명,press,24
+employed_by_visa,유학생(D-2·D-4-1·D-4-7),2025.5,56,천명,press,24
+employed_by_visa,재외동포(F-4),2024.5,258,천명,press,24
+employed_by_visa,재외동포(F-4),2025.5,253,천명,press,24
+employed_by_visa,영주(F-5),2024.5,105,천명,press,24
+employed_by_visa,영주(F-5),2025.5,123,천명,press,24
+employed_by_visa,결혼이민(F-6),2024.5,72,천명,press,24
+employed_by_visa,결혼이민(F-6),2025.5,77,천명,press,24
+employed_by_visa,기타,2024.5,114,천명,press,24
+employed_by_visa,기타,2025.5,144,천명,press,24
+employed_total,외국인,2024.5,1010,천명,press,24
+employed_total,외국인,2025.5,1109,천명,press,24
+wage_workers,외국인,2024.5,956,천명,press,27
+wage_workers,외국인,2025.5,1047,천명,press,27
+wage_workers,상용,2025.5,684,천명,press,27
+wage_workers,임시·일용,2025.5,363,천명,press,27
+nonwage_workers,외국인,2025.5,62,천명,press,27
+employed_by_size,4명 이하,2024.5,221,천명,press,29
+employed_by_size,4명 이하,2025.5,264,천명,press,29
+employed_by_size,5~9명,2024.5,164,천명,press,29
+employed_by_size,5~9명,2025.5,198,천명,press,29
+employed_by_size,10~29명,2024.5,261,천명,press,29
+employed_by_size,10~29명,2025.5,295,천명,press,29
+employed_by_size,30~49명,2024.5,93,천명,press,29
+employed_by_size,30~49명,2025.5,119,천명,press,29
+employed_by_size,50~299명,2024.5,244,천명,press,29
+employed_by_size,50~299명,2025.5,207,천명,press,29
+employed_by_size,300명 이상,2024.5,28,천명,press,29
+employed_by_size,300명 이상,2025.5,28,천명,press,29
+employed_by_industry,농림어업,2025.5,100,천명,press,26
+employed_by_industry,광·제조업,2025.5,498,천명,press,26
+employed_by_industry,건설업,2025.5,107,천명,press,26
+employed_by_industry,도소매·숙박·음식점업,2024.5,191,천명,press,26
+employed_by_industry,도소매·숙박·음식점업,2025.5,226,천명,press,26
+employed_by_industry,전기·운수·통신·금융업,2025.5,30,천명,press,26
+employed_by_industry,사업·개인·공공서비스업,2025.5,148,천명,press,26
+wage_by_level,100만 원 미만,2025.5,40,천명,press,32
+wage_by_level,100~200만 원,2025.5,95,천명,press,32
+wage_by_level,200~300만 원,2025.5,526,천명,press,32
+wage_by_level,300만 원 이상,2025.5,387,천명,press,32
+remit,15세 이상 외국인,2025.5,1692,천명,press,46
+remit,송금함,2025.5,39.1,%,press,46
+remit,연 12회 이상,2025.5,29.1,%,press,46
+remit_amount,100만 원 미만,2025.5,1.5,%,press,47
+remit_amount,100~200만 원,2025.5,3.9,%,press,47
+remit_amount,200~300만 원,2025.5,3.8,%,press,47
+remit_amount,300~500만 원,2025.5,7.3,%,press,47
+remit_amount,500~1000만 원,2025.5,16.7,%,press,47
+remit_amount,1000~1500만 원,2025.5,19.7,%,press,47
+remit_amount,1500~2000만 원,2025.5,16.2,%,press,47
+remit_amount,2000만 원 이상,2025.5,30.9,%,press,47
+korean_read,비전문취업(E-9),잘함/보통/못함,20.8/34.4/44.8,%,visa,29
+korean_read,방문취업(H-2),잘함/보통/못함,60.7/15.6/23.7,%,visa,29
+korean_read,전문인력(E-1~7),잘함/보통/못함,30.7/31.2/38.1,%,visa,29
+korean_read,유학생(D-2·D-4-1·D-4-7),잘함/보통/못함,35.8/41.3/22.9,%,visa,29
+korean_read,재외동포(F-4),잘함/보통/못함,71.8/14.2/14.1,%,visa,29
+korean_read,영주(F-5),잘함/보통/못함,77.5/14.7/7.8,%,visa,29
+korean_read,결혼이민(F-6),잘함/보통/못함,43.6/30.5/25.9,%,visa,29
+korean_read,기타,잘함/보통/못함,23.4/16.7/59.9,%,visa,29

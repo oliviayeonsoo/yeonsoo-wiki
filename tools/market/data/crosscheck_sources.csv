@@ -1,0 +1,13 @@
+metric,source,value,unit,as_of,scope_note,url
+외국인 임금근로자,이민자체류실태및고용조사(국가데이터처·법무부),1047,천명,2025.5,표본조사. 일용·미신고 근로자 포함,https://www.korea.kr/briefing/pressReleaseView.do?newsId=156735727
+외국인 임금근로자,국세청 연말정산 신고 외국인 근로자,611,천명,2023 귀속,일용근로자 제외. 신고한 사람만,https://www.sejungilbo.com/news/articleView.html?idxno=51215
+외국인 임금근로자,고용보험 외국인 가입자(고용노동부 제출자료),458.644,천명,2025.12,체류자격별로 가입 의무가 달라 일부만 가입,https://www.insight.co.kr/news/574446
+외국인 근로자 1인 평균 총급여,국세청 연말정산,3278,만원/년,2023 귀속,월 약 273만 원,https://www.sejungilbo.com/news/articleView.html?idxno=51215
+외국인 근로자 해외송금(은행 경유),한국은행(국회 제출자료),3557,백만달러,2025,은행 경유분만. 소액해외송금업체 등 제외,https://news.nate.com/view/20260904n18987
+외국인 근로자 해외송금(은행 경유),한국은행(국회 제출자료),48200,억원,2025,기사에 표기된 원화 환산값,https://news.nate.com/view/20260904n18987
+E-9 체류자,법무부 체류외국인 통계(공공데이터포털 15100016),339815,명,2025.5,체류 기준,https://www.data.go.kr/data/15100016/fileData.do
+E-9 근무자,고용노동부 외국인근로자(E9) 근무현황(공공데이터포털 15143177),282839,명,2025.12,고용허가 사업장 근무 신고 기준,https://www.data.go.kr/data/15143177/fileData.do
+E-9 근무자(일반고용허가),고용행정통계 외국인근로자 근무현황,286884,명,2026.3Q,일반외국인(E-9) 근무 인원,https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=030020020
+고용허가제 고용 사업장,e-나라지표 고용허가제 고용동향,65913,곳,2025.12,E-9·H-2 고용 사업장,https://www.index.go.kr/unity/potal/main/EachDtlPageDetail.do?idx_cd=1501
+고용허가제 고용 사업장,고용행정통계 외국인고용 사업장현황,63422,곳,2026.3Q,일반 59712 특례 2976 일반+특례 734,https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=030020010
+한국어 명세서 이해(현장 설문),팀 스티커 설문,24,%,2026.11,외국인 38명 중 9명. 모국어 명세서는 38명 중 38명,
