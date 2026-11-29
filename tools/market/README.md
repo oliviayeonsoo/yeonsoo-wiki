@@ -13,7 +13,8 @@
 | `analysis.py` | 원자료 → 가공 표, 차트를 만드는 코드 |
 | `data/processed/` | 가공 결과 CSV (UTF-8 BOM, 엑셀에서 바로 열림) |
 | `charts/` | 차트 PNG (덱 컬러, Pretendard) |
-| `paycheck_market_model.py` | 은행 수익 1차 추정 (가정 다수, 다시 추산 예정) |
+| `revenue_model.py` | 은행 수익과 비용 추산 (입력값은 `data/unit_economics_inputs.csv`, 결론은 `docs/contest-2bank-revenue-model.md`) |
+| `paycheck_market_model.py` | 은행 수익 1차 추정. `revenue_model.py`로 대체됨, 기록용으로만 남김 |
 
 실행: `python3 tools/market/analysis.py` (matplotlib, Pretendard 폰트 필요)
 

@@ -1,0 +1,32 @@
+key,value,unit,what,source,url
+wage_month,273,만원/월,외국인 근로자 1인 평균 월급 (연 총급여 3278만 ÷ 12),국세청 국세통계 2023 귀속 외국인 근로자 연말정산,https://www.sejungilbo.com/news/articleView.html?idxno=51215
+dd_turnover,23.6,회/월,예금은행 요구불예금 회전율 (예금 지급액 ÷ 평잔). 높을수록 돈이 오래 머물지 않음. 10년 만의 최고치라 예치 수익이 작게 나오는 쪽,한국은행 (2025년 12월 값; 한국경제 2026.6.17 보도),https://www.hankyung.com/article/2026061726651
+nim_kbank,1.60,%,케이뱅크 순이자마진 2026년 3분기 말,케이뱅크 실적 (비즈워치 보도: 「NIM의 경우 3분기말 1.60%」),https://news.bizwatch.co.kr/article/finance/2026/11/04/0036/
+nim_kakao,2.15,%,카카오뱅크 순이자마진 2026년 3분기 = 2025년 3분기 1.81% + 전년 대비 0.34%p,2025년 3분기 1.81% (더팩트 보도) + 2026년 3분기 전년 대비 +0.34%p (비즈워치 보도),https://news.tf.co.kr/read/economy/2259749.htm ; https://news.bizwatch.co.kr/article/finance/2026/11/04/0036/
+fee_kbank,3500,원/건,케이뱅크 해외계좌송금 수수료,SBS Biz 보도 (2026),https://biz.sbs.co.kr/amp/article/20000306854
+fee_kakao,4900,원/건,카카오뱅크 해외계좌송금 수수료 (원화 송금),SBS Biz 보도 (2026),https://biz.sbs.co.kr/amp/article/20000306854
+fx_spread,1.0,%,전신환(송금) 환율 스프레드: 매매기준율 대비 약 1.0%,KB Think 환율 우대 설명,https://kbthink.com/investment/101/exchange-rate-discount.html
+fx_discount,50,%,원화 송금 환율 우대 (스프레드의 50% 감면),토스뱅크 해외송금 안내 (3900원 + 환율 우대 50%); 카카오뱅크 원화 송금 주요통화 50% 우대,https://www.tossbank.com/articles/family-remittance
+bok_remit_bank,48200,억원/년,외국인 근로자의 은행 경유 해외송금 (35억 5700만 달러),한국은행 국회 제출자료 (2025),https://news.nate.com/view/20260904n18987
+wage_workers,104.7,만명,외국인 임금근로자 (2025.5),이민자체류실태및고용조사,https://www.korea.kr/briefing/pressReleaseView.do?newsId=156735727
+remit_share,39.1,%,해외 송금하는 외국인 비율,이민자체류실태및고용조사 p.46,https://www.korea.kr/briefing/pressReleaseView.do?newsId=156735727
+remit_12plus,29.1,%,연 12회 이상 송금하는 외국인 비율,이민자체류실태및고용조사 p.46,https://www.korea.kr/briefing/pressReleaseView.do?newsId=156735727
+remit_1to11,10.0,%,연 1~11회 송금하는 외국인 비율,이민자체류실태및고용조사 p.46,https://www.korea.kr/briefing/pressReleaseView.do?newsId=156735727
+e9_remit_income_share,56.5,%,E-9의 총소득 중 국내외 송금 비중,체류자격별 외국인의 한국생활 p.21,https://mods.go.kr/board.es?mid=a10301030400&bid=11109&act=view&list_no=443915
+e9_wage_100_200,0.5,%,E-9 임금근로자 월 100~200만 원 비율,체류자격별 외국인의 한국생활 p.20,https://mods.go.kr/board.es?mid=a10301030400&bid=11109&act=view&list_no=443915
+e9_wage_200_300,68.9,%,E-9 월 200~300만 원 비율,체류자격별 외국인의 한국생활 p.20,https://mods.go.kr/board.es?mid=a10301030400&bid=11109&act=view&list_no=443915
+e9_wage_300p,30.6,%,E-9 월 300만 원 이상 비율,체류자격별 외국인의 한국생활 p.20,https://mods.go.kr/board.es?mid=a10301030400&bid=11109&act=view&list_no=443915
+eps_sites,63422,곳,고용허가제 고용 사업장 (2026년 3분기),고용행정통계 외국인고용 사업장현황,https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=030020010
+eps_workers,286884,명,고용허가제 일반외국인(E-9) 근무 인원 (2026년 3분기),고용행정통계 외국인근로자 근무현황,https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=030020020
+kakao_soho_loan,40360,억원,카카오뱅크 개인사업자 대출 잔액 (2026년 3분기 말),카카오뱅크 실적 (비즈워치 보도),https://news.bizwatch.co.kr/article/finance/2026/11/04/0036/
+kakao_soho_customers,170,만,카카오뱅크 개인사업자 뱅킹 사업자 수 (2026.11 발표),이코노미스트 보도,https://economist.co.kr/article/view/ecn202611020049
+kbank_soho_loan,36370,억원,케이뱅크 개인사업자 대출 잔액 (2026년 3분기),케이뱅크 실적 (비즈워치 보도),https://news.bizwatch.co.kr/article/finance/2026/10/30/0039
+biz_operators_2025,1032.1407,만,가동사업자 전체 (개인+법인; 2025년 말),국세청 국세통계 (파이낸셜뉴스 보도),https://www.fnnews.com/news/202607060551374331
+indiv_share_2023,86.9,%,가동사업자 중 개인사업자 비중 (2023년 말: 864만 8천 / 995만),국세청 발표 (세정신문 보도),https://www.taxtimes.co.kr/news/article.html?no=264961
+interview_intent,9/13,곳,이체와 명세서가 함께 되면 쓰겠다고 답한 사장님,팀 인터뷰 (덱 7페이지; 2026.10),
+fp_unit_price,605784,원/FP,SW 개발비 기능점수당 단가 (2024 개정판; 2025 개정판 단가는 확인 못함),한국소프트웨어산업협회 SW사업 대가산정 가이드 (바이라인네트워크 보도),https://byline.network/2024/05/13-363
+fp_weights,ILF 7.5 / EIF 5.4 / EI 4.0 / EO 5.2 / EQ 3.9,FP,간이법 평균복잡도 가중치,SW사업 대가산정 가이드 (IT위키 정리),https://itwiki.kr/w/%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%82%AC%EC%97%85_%EB%8C%80%EA%B0%80%EC%82%B0%EC%A0%95_%EA%B0%80%EC%9D%B4%EB%93%9C
+profit_cap,25,%,이윤 상한 (개발원가 대비),SW사업 대가산정 가이드 (IT위키 정리),https://itwiki.kr/w/%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%82%AC%EC%97%85_%EB%8C%80%EA%B0%80%EC%82%B0%EC%A0%95_%EA%B0%80%EC%9D%B4%EB%93%9C
+maint_rate,10~15,%/년,응용SW 유지관리 요율 (개발비 대비),SW사업 대가산정 가이드 (IT위키 정리),https://itwiki.kr/w/%EC%86%8C%ED%94%84%ED%8A%B8%EC%9B%A8%EC%96%B4%EC%82%AC%EC%97%85_%EB%8C%80%EA%B0%80%EC%82%B0%EC%A0%95_%EA%B0%80%EC%9D%B4%EB%93%9C
+alimtalk,6.5~13,원/건,카카오 알림톡 건당 단가 (공개 요금 기준),비즈고 블로그 정리 (알리고 6.5원 / 솔라피 표준 13원),https://blog.bizgo.io/inside/alimtalk-price-by-volume/
+translation,0,원,공제 설명 문장: 고용노동부(부산청) 다국어 임금명세서 번역본을 기준 문장으로 사용,부산지방고용노동청 공지,https://www.moel.go.kr/local/busan/news/notice/noticeView.do?bbs_seq=20241001444
