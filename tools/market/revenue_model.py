@@ -51,6 +51,7 @@ BASE = dict(
     mt_price=v('mt_price'), usd_krw=v('usd_krw'), mt_chars=v('mt_chars'),
     e9_rep=(150, 250, 350),                          # 가정: E-9 임금 구간 대표값 (만 원)
     cost_mult=1.0,                                   # 비용 배수 (민감도)
+    loan_discount=0.0,                               # 사장님 대출 금리 우대 (민감도: 두 은행 컨설팅 우대 선례 0.2%p)
     maint_rate=0.15,                                 # 유지관리 요율 (대가산정 가이드 10~15% 중 비싼 쪽)
 )
 
@@ -102,7 +103,7 @@ def run(P):
     out = {}
     for b in BANK_NAMES:
         dep_m = (P['cof'][b] if P['deposit_basis'] == 'cof' else v('cd91') / 100) - P['acct_rate']
-        loan_m = P['nim'][b] - P['credit_cost'][b]
+        loan_m = P['nim'][b] - P['credit_cost'][b] - P['loan_discount']
         bal_w = P['wage'] / P['turn']
         rev_w = dict(deposit=bal_w * dep_m, fx=remit_pw * fx_net, fee=tx_pw * P['fee'][b])
         rev_w_e9 = dict(rev_w, fx=e9_remit * fx_net)
@@ -172,6 +173,7 @@ SENS = [  # (항목, 종류, 기본값, 바꾼 값, 바꾼 입력, 보는 단계
     ('개인사업자 대손비용률', '가정', '1.40% (연체율 배수로 키움)', '0.54% (공개된 전체 값)', alt(credit_cost=cc_all), 'B'),
     ('신규 사업자 대출', '가정', '평균의 100%', '평균의 50%', alt(new_biz_loan=0.5), 'B'),
     ('비용 (보정계수, 마케팅 등)', '가정', '1배', '2배', alt(cost_mult=2), 'B'),
+    ('사장님 대출 금리 우대 (모든 사업장에 적용)', '출처', '0%p', '0.2%p (두 은행 컨설팅 우대와 같은 폭)', alt(loan_discount=0.002), 'B'),
     ('송금 환율 우대', '빌려씀', '50%', '80%', alt(fx_discount=0.8), 'C_top5'),
     ('송금 횟수 대표값', '가정', '12회 / 6회', '12회 / 1회', alt(freq_rep=(12, 1)), 'C_top5'),
     ('E-9 임금 300만 원 이상 대표값', '가정', '350만 원', '300만 원', alt(e9_rep=(150, 250, 300)), 'C_all_max_e9'),
@@ -308,3 +310,6 @@ for b in BANK_NAMES:
 print('한패스 송금 마진', round(MTO_TAKE * 100, 2), '% | 소액송금 시장', pr(MTO_MARKET), '억')
 for r in sens_rows:
     print('민감도', r)
+RD = run(dict(BASE, loan_discount=0.002))
+for b in BANK_NAMES:
+    print('우대 0.2%p', b, '대출이익', pr(RD['banks'][b]['site']['loan']), 'B', pr(RD['banks'][b]['tiers']['B']), '손익분기B', pr(RD['banks'][b]['breakeven']['B']), 'C제휴0.1', pr(RD['banks'][b]['breakeven']['C_p01']))
