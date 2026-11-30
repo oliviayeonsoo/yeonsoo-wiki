@@ -20,7 +20,7 @@ eps_sites,63422,곳,출처,고용허가제 고용 사업장 (2026년 3분기),�
 eps_workers,286884,명,출처,고용허가제 일반외국인(E-9) 근무 인원 (2026년 3분기),고용행정통계 외국인근로자 근무현황,https://eis.work24.go.kr/eisps/rpt/reptDtl.do?menuId=030020020
 kakao_soho_loan,40360,억원,출처,카카오뱅크 개인사업자 대출 잔액 (2026년 3분기 말),카카오뱅크 실적 (비즈워치 보도),https://news.bizwatch.co.kr/article/finance/2026/11/04/0036/
 kakao_soho_customers,170,만,출처,카카오뱅크 개인사업자 뱅킹 사업자 수 (2026.11 발표),이코노미스트 보도,https://economist.co.kr/article/view/ecn202611020049
-kbank_soho_loan,36370,억원,출처,케이뱅크 개인사업자 대출 잔액 (2026년 3분기),케이뱅크 실적 (비즈워치 보도),https://news.bizwatch.co.kr/article/finance/2026/10/30/0039
+kbank_biz_loan,36370,억원,출처,케이뱅크 기업대출 잔액 (2026년 3분기. 개인사업자 대출만의 잔액은 기사에 없음. 계산에는 쓰지 않음),케이뱅크 실적 (비즈워치 보도),https://news.bizwatch.co.kr/article/finance/2026/10/30/0039
 biz_operators_2025,1032.1407,만,출처,가동사업자 전체 (개인+법인; 2025년 말),국세청 국세통계 (파이낸셜뉴스 보도),https://www.fnnews.com/news/202607060551374331
 indiv_share_2023,86.9,%,빌려씀,가동사업자 중 개인사업자 비중 (2023년 말: 864만 8천 / 995만),국세청 발표 (세정신문 보도),https://www.taxtimes.co.kr/news/article.html?no=264961
 interview_intent,9/13,곳,출처,이체와 명세서가 함께 되면 쓰겠다고 답한 사장님,팀 인터뷰 (덱 7페이지; 2026.10),
