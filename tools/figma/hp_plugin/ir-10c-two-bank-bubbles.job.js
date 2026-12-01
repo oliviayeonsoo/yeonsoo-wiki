@@ -156,7 +156,7 @@ side({
 // 레퍼의 장식: 판 옆 작은 고리 하나, 점 무늬 (흐리게)
 {
   const ring = figma.createEllipse(); ring.name = '장식 고리'; ring.resize(30, 30); ring.fills = []; ring.strokes = paint('blue500'); ring.strokeWeight = 4; ring.opacity = 0.5; put(ring, 1200, 250);
-  for (let r = 0; r < 6; r++) for (let c = 0; c < 2; c++) { const d = figma.createEllipse(); d.name = '장식 점'; d.resize(7, 7); d.fills = raw('#4262FF', 0.35); put(d, 700 + c * 18, 560 + r * 22); }
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 2; c++) { const d = figma.createEllipse(); d.name = '장식 점'; d.resize(7, 7); d.fills = raw('#4262FF', 0.35); put(d, 128 + c * 18, 334 + r * 20); }
 }
 const grp = figma.group(nodes, s);
 grp.name = GROUP;
