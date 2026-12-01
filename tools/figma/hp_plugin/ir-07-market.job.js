@@ -71,9 +71,9 @@ const put = (n, x, y) => { s.appendChild(n); n.x = x; n.y = y; nodes.push(n); re
 // ---------- 왼쪽: 시장 단계 줄 3개 + 줄마다 작은 차트 (우리 데이터 분석) ----------
 const RX = 162, RW = 808, RH = 168, RG = 20, RY0 = 290;
 const rows = [
-  { tag: '전체 시장', head: '국내 외국인 임금근로자', body: '급여만 한 해 20조 원 이상, E-9 근로자의 고향 송금은 연 약 5.4조 원이에요.', fill: 'white', strong: false },
-  { tag: '유효 시장', head: '한국어 명세서가 어려운 사람', body: '모국어 명세서가 꼭 필요한 사람들이에요. "못함"만 세어도 약 34만 명이에요.', fill: 'blue50', strong: false },
-  { tag: '첫 목표 시장', head: '고용허가제(E-9) 사업장', body: '숙식비 공제 규정까지 걸리는 곳이에요. E-9 28.7만 명, 곳당 평균 4.52명.', fill: 'blue', strong: true },
+  { tag: '전체 시장', head: '국내 외국인 임금근로자', body: '급여만 한 해 20조 원 이상,\nE-9 고향 송금만 연 약 5.4조 원이에요.', fill: 'white', strong: false },
+  { tag: '유효 시장', head: '한국어 명세서가 어려운 사람', body: '모국어 명세서가 꼭 필요한 사람들이에요.\n"못함"만 세어도 약 34만 명이에요.', fill: 'blue50', strong: false },
+  { tag: '첫 목표 시장', head: '고용허가제(E-9) 사업장', body: '숙식비 공제 규정까지 걸리는 곳이에요.\nE-9 28.7만 명, 곳당 평균 4.52명이에요.', fill: 'blue', strong: true },
 ];
 const ROWY = rows.map((r, i) => RY0 + i * (RH + RG));
 rows.forEach((r, i) => {
@@ -90,7 +90,7 @@ rows.forEach((r, i) => {
   put(T(r.head, { w: 'SemiBold', size: 24, color: r.strong ? 'white' : 'ink', name: '줄 제목 ' + r.tag }), RX + 32, y + 54);
   const b = T(r.body, { size: 17, color: r.strong ? 'white' : 'gray600', lh: 24, ls: -1, name: '줄 설명 ' + r.tag });
   put(b, RX + 32, y + 94);
-  b.resize(420, b.height); b.textAutoResize = 'HEIGHT';
+  // 줄은 문장에서 직접 나눈다 (숫자 중간에서 끊기지 않게)
 });
 // 작은 차트 자리: 각 줄 오른쪽 (x 642~942)
 const MX0 = RX + 480, MX1 = RX + RW - 28;
@@ -147,7 +147,7 @@ function mini(i, cap, light) {
 }
 
 // ---------- 오른쪽 아래: 겹친 원 3개 (화면 밖으로 이어짐) ----------
-const CX = 1800, CY = 1200;
+const CX = 1740, CY = 1200; // 오른쪽 끝에 붙어 '곳'이 넘어가지 않게
 const rings = [
   { r: 900, fill: 'white', label: '전체 시장', num: '104.7만 명', sub: '외국인 임금근로자 (2025.5)', y: 334, strong: false },
   { r: 640, fill: 'blue50', label: '유효 시장', num: '약 60만 명', sub: '한국어 명세서가 어려운 사람', y: 598, strong: false },
