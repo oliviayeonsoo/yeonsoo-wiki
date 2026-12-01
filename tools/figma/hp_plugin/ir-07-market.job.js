@@ -86,42 +86,51 @@ function tagPill(txt, key) {
   f.appendChild(T(txt, { w: 'Bold', size: 14, color: key === 'blue' ? 'white' : 'ink', ls: 0 }));
   return f;
 }
-// ----- 왼쪽: 겹친 네모 (넓이 ∝ 사람 수: 104.7만, 60만, E-9 28.7만) -----
-const BX = 410, BB = 964, S1 = 600;
+// ----- 왼쪽: 겹친 네모 (Klaviyo 레퍼런스: 이름과 숫자를 네모 안에, 흰 테두리, 그라데이션, 맨 안쪽 작은 네모) -----
+const BX = 200, BB = 964, S1 = 700;
+const lg = (stops, angle) => {
+  // angle: 'diag' 왼쪽 위 → 오른쪽 아래
+  return [{ type: 'GRADIENT_LINEAR', gradientTransform: [[0.7, 0.7, -0.2], [-0.7, 0.7, 0.5]],
+    gradientStops: stops.map(([pos, hex, a]) => ({ position: pos, color: Object.assign(rgb(hex), { a: a == null ? 1 : a }) })) }];
+};
 const SQ = [
-  { k: 'TAM', s: S1, fill: 'border', label: '전체 시장', num: '104.7만 명', sub: '외국인 임금근로자 (2025.5)\n급여만 한 해 20조 원 이상', numColor: 'gray600' },
-  { k: 'SAM', s: Math.round(S1 * Math.sqrt(60 / 104.7)), fill: 'blue', label: '유효 시장', num: '약 60만 명', sub: '한국어 명세서가 어려운 사람\n("못함"만 약 34만 명)', numColor: 'blue' },
-  { k: 'SOM', s: Math.round(S1 * Math.sqrt(28.7 / 104.7)), fill: 'yellow', label: '첫 목표 시장', num: '63,422곳', sub: '고용허가제 사업장\nE-9 28.7만 명, 곳당 4.52명', numColor: 'blue' },
+  { k: 'TAM', s: S1, fills: lg([[0, '#F4F6FF'], [1, '#C7D0FF']]), label: 'TAM  전체 시장', sub: '외국인 임금근로자 (2025.5)\n급여만 한 해 20조 원 이상', num: '104.7만 명', labelC: 'gray600', subC: 'gray600', numC: 'blue', numSize: 64 },
+  { k: 'SAM', s: Math.round(S1 * Math.sqrt(60 / 104.7)), fills: paint('navy'), label: 'SAM  유효 시장', sub: '한국어 명세서가 어려운 사람\n("못함"만 약 34만 명)', num: '약 60만 명', labelC: 'white', subC: 'white', numC: 'yellow', numSize: 58 },
+  { k: 'SOM', s: Math.round(S1 * Math.sqrt(28.7 / 104.7)), fills: lg([[0, '#FFE300'], [1, '#FFB547']]), label: 'SOM  첫 목표 시장', sub: '고용허가제 사업장\nE-9 28.7만 명, 곳당 4.52명', num: '63,422곳', labelC: 'ink', subC: 'ink', numC: 'blue', numSize: 52 },
 ];
 for (const q of SQ) {
   const r = figma.createRectangle();
   r.name = '네모 ' + q.k;
   r.resize(q.s, q.s);
-  r.fills = paint(q.fill);
+  r.fills = q.fills;
+  r.strokes = paint('white'); r.strokeWeight = 4; r.strokeAlign = 'INSIDE';
   put(r, BX, BB - q.s);
-  // 네모 안 오른쪽 위에 TAM/SAM/SOM 큰 글자
-  const kt = T(q.k, { w: 'Bold', size: 28, color: q.fill === 'blue' ? 'white' : (q.fill === 'yellow' ? 'blue' : 'gray600'), ls: 0, name: '네모 글자 ' + q.k });
-  put(kt, 0, BB - q.s + 16); kt.x = Math.round(BX + q.s - 18 - kt.width);
 }
-SQ.forEach((q) => {
-  const topY = BB - q.s;
-  const tick = figma.createRectangle(); tick.name = '눈금 ' + q.k; tick.resize(18, 1.5); tick.fills = paint('gray400');
-  put(tick, BX - 24, topY);
-  const n = T(q.num, { w: 'Bold', size: q.k === 'SOM' ? 40 : 36, color: q.numColor, ls: -2, align: 'RIGHT', name: '숫자 ' + q.k });
-  put(n, 0, topY - 24); n.x = Math.round(BX - 32 - n.width);
-  const l = T(q.k + '  ' + q.label, { w: 'Bold', size: 15, color: q.k === 'SOM' ? 'blue' : 'gray600', ls: 0, align: 'RIGHT', name: '단계 ' + q.k });
-  put(l, 0, topY - 24 + n.height + 2); l.x = Math.round(BX - 32 - l.width);
-  const sb = T(q.sub, { size: 13, color: 'gray600', ls: -0.5, lh: 19, align: 'RIGHT', name: '설명 ' + q.k });
-  put(sb, 0, topY - 24 + n.height + 2 + l.height + 2); sb.x = Math.round(BX - 32 - sb.width);
-});
+for (const q of SQ) {
+  const top = BB - q.s;
+  put(T(q.label, { w: 'Bold', size: 18, color: q.labelC, ls: 0, name: '네모 이름 ' + q.k }), BX + 28, top + 26);
+  put(T(q.sub, { size: 14, color: q.subC, opacity: q.k === 'SAM' ? 0.8 : null, lh: 20, ls: -0.5, name: '네모 설명 ' + q.k }), BX + 28, top + 54);
+  const n = T(q.num, { w: 'Bold', size: q.numSize, color: q.numC, ls: -3, name: '네모 숫자 ' + q.k });
+  put(n, 0, top + 14); n.x = Math.round(BX + q.s - 28 - n.width);
+}
+{ // 맨 안쪽 작은 네모: 은행 본전 927곳 (다음 수익 장으로 이어짐)
+  const ss = 150, top = BB - ss;
+  const r = figma.createRectangle(); r.name = '네모 본전'; r.resize(ss, ss); r.fills = paint('navy');
+  r.strokes = paint('white'); r.strokeWeight = 4; r.strokeAlign = 'INSIDE';
+  put(r, BX, top);
+  put(T('927곳', { w: 'Bold', size: 32, color: 'yellow', ls: -2, name: '본전 숫자' }), BX + 18, top + 22);
+  put(T('이만큼 쓰면\n카카오뱅크 본전\n(SOM의 1.5%)', { w: 'Medium', size: 13, color: 'white', lh: 18, ls: -0.5, name: '본전 설명' }), BX + 18, top + 66);
+}
 
 // ----- 오른쪽: 단계마다 한 칸 (흰 카드 + 꼬리표 + 분석 차트) -----
 const PX = 1060, PW = 720, PH = 212, PG = 14, PY0 = 296;
 const PY = [0, 1, 2].map((i) => PY0 + i * (PH + PG));
+{ // 은은한 모눈종이 배경 (오른쪽 영역)
+  const GX0 = PX - 20, GX1 = PX + PW + 20, GY0 = PY0 - 16, GY1 = PY[2] + PH + 16, STEP = 24;
+  for (let x = GX0; x <= GX1; x += STEP) { const g = figma.createRectangle(); g.name = '모눈 세로'; g.resize(1, GY1 - GY0); g.fills = paint('blue200', 0.28); put(g, x, GY0); }
+  for (let y = GY0; y <= GY1; y += STEP) { const g = figma.createRectangle(); g.name = '모눈 가로'; g.resize(GX1 - GX0, 1); g.fills = paint('blue200', 0.28); put(g, GX0, y); }
+}
 function panel(i, key, title) {
-  const c = figma.createRectangle(); c.name = '칸 ' + key; c.resize(PW, PH); c.cornerRadius = 20;
-  c.fills = paint('white'); c.strokes = paint('border'); c.strokeWeight = 1; c.effects = shadow;
-  put(c, PX, PY[i]);
   const tg = tagPill(key, TAG[key]); put(tg, PX + 24, PY[i] + 20);
   const t = T(title, { w: 'SemiBold', size: 17, color: 'ink', ls: -1, name: '칸 제목 ' + key });
   put(t, PX + 24 + tg.width + 10, PY[i] + 21);
