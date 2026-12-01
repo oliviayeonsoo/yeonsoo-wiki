@@ -135,9 +135,11 @@ for (const q of SQ) {
 const PX = 1060, PW = 720, PH = 212, PG = 14, PY0 = 296;
 const PY = [0, 1, 2].map((i) => PY0 + i * (PH + PG));
 { // 은은한 모눈종이 배경 (오른쪽 영역)
+  // 변수에 묶은 색은 투명도가 무시되어 진하게 나온다 → 모눈은 변수 없이 옅은 색을 직접 칠한다
+  const GRID = [{ type: 'SOLID', color: rgb('#C7D0FF'), opacity: 0.35 }];
   const GX0 = PX - 20, GX1 = PX + PW + 20, GY0 = PY0 - 16, GY1 = PY[2] + PH + 16, STEP = 24;
-  for (let x = GX0; x <= GX1; x += STEP) { const g = figma.createRectangle(); g.name = '모눈 세로'; g.resize(1, GY1 - GY0); g.fills = paint('blue200', 0.12); put(g, x, GY0); }
-  for (let y = GY0; y <= GY1; y += STEP) { const g = figma.createRectangle(); g.name = '모눈 가로'; g.resize(GX1 - GX0, 1); g.fills = paint('blue200', 0.12); put(g, GX0, y); }
+  for (let x = GX0; x <= GX1; x += STEP) { const g = figma.createRectangle(); g.name = '모눈 세로'; g.resize(1, GY1 - GY0); g.fills = GRID; put(g, x, GY0); }
+  for (let y = GY0; y <= GY1; y += STEP) { const g = figma.createRectangle(); g.name = '모눈 가로'; g.resize(GX1 - GX0, 1); g.fills = GRID; put(g, GX0, y); }
 }
 function panel(i, key, title) {
   const tg = tagPill(key, TAG[key]); put(tg, PX + 24, PY[i] + 20);
