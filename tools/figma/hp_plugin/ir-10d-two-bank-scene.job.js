@@ -75,8 +75,8 @@ function numCircle(num, bg, fg, x, y, size) {
 // ---------- 폰 뒤 파란 원 + 폰 ----------
 const PCX = 960, PY = 330;
 {
-  const c = figma.createEllipse(); c.name = '폰 뒤 파란 원'; c.resize(1000, 1000); c.fills = paint('blue');
-  put(c, PCX - 500, 290);
+  const c = figma.createEllipse(); c.name = '폰 뒤 파란 원'; c.resize(700, 700); c.fills = paint('blue');
+  put(c, PCX - 350, 300);
   const p = phoneSrc.clone(); p.name = '페이체크 폰 (10페이지 복제)'; p.visible = true;
   s.appendChild(p); nodes.push(p); p.x = PCX - p.width / 2; p.y = PY;
 }
@@ -117,7 +117,7 @@ function side(o) {
   put(T('이 쓰면 본전\n' + beSub, { w: 'Medium', size: 19, lh: 27, color: 'gray600', ls: -0.5, name: name + ' 본전 설명' }), X + n.width + 14, 868);
 }
 side({
-  X: 215, W: 480, logo: KAKAO_SVG, name: '카카오뱅크', tailDir: 'right',
+  X: 175, W: 480, logo: KAKAO_SVG, name: '카카오뱅크', tailDir: 'right',
   bubbleFill: paint('yellow'), titleKey: 'ink', descFill: raw('#5E4D00', 0.9), numBg: paint('ink'), numFg: 'white',
   points: [
     [2, '사장님 뱅킹에서 이체', '개인사업자 170만이 쓰는 뱅킹', false],
@@ -127,7 +127,7 @@ side({
   be: '927곳', beSub: '고용허가제 사업장의 1.5%',
 });
 side({
-  X: 1225, W: 480, logo: KBANK_SVG, name: '케이뱅크', tailDir: 'left',
+  X: 1265, W: 480, logo: KBANK_SVG, name: '케이뱅크', tailDir: 'left',
   bubbleFill: paint('white'), titleKey: 'ink', descFill: paint('gray600'), numBg: paint('blue'), numFg: 'white',
   points: [
     [1, 'KT 사장이지로 급여 계산', '출퇴근 기록으로 자동 계산', false],
@@ -139,8 +139,10 @@ side({
 // 폰 아래 한 줄
 {
   const p = pill('기능 40개 중 은행마다 다른 것은 바깥 연결 몇 개뿐', paint('navy'), 'white', 20, '아래 알약', 22);
-  p.x = Math.round(960 - p.width / 2); p.y = 972;
+  p.x = Math.round(960 - p.width / 2); p.y = 996;
 }
+const srcT = await figma.getNodeByIdAsync('6054:2312');
+if (srcT && srcT.type === 'TEXT') { srcT.resize(560, srcT.height); srcT.textAutoResize = 'HEIGHT'; srcT.x = 120; srcT.y = 1080 - 24 - srcT.height; s.appendChild(srcT); }
 const grp = figma.group(nodes, s);
 grp.name = GROUP;
 return { group: grp.id, count: nodes.length };
