@@ -56,8 +56,8 @@ s.fills = paint('bg');
   figma.setSlideGrid(grid.filter((row) => row.length));
 }
 for (const ch of s.children) if (ch.name === GROUP) { ch.visible = false; ch.name = GROUP + ' (이전)'; }
-// 실패한 실행이 남긴 낱개 조각(그룹 밖 요소)은 숨긴다
-for (const ch of s.children) if (ch.type !== 'GROUP' && ch.visible) { ch.visible = false; ch.name = ch.name + ' (실패 잔여)'; }
+// 주의: 그룹 밖 낱개 요소는 건드리지 않는다. 사람이 그룹을 풀고 직접 고친 내용일 수 있다 (2026.12.1).
+// 사람이 손본 뒤에는 이 작업을 다시 돌리지 않는다.
 
 const nodes = [];
 const put = (n, x, y) => { s.appendChild(n); n.x = x; n.y = y; nodes.push(n); return n; };
