@@ -121,8 +121,8 @@ function side(o) {
   }
   const t = T(tail, { w: 'Bold', size: 22, color: 'ink', ls: -1, name: name + ' 본전' });
   emph(t, tail.match(/[\d,]+곳/)[0], 'blue');
-  put(t, X, 860);
-  put(T(tailSub, { w: 'Medium', size: 16, color: 'gray600', ls: -0.5, name: name + ' 본전 설명' }), X, 896);
+  put(t, X, 884);
+  put(T(tailSub, { w: 'Medium', size: 16, color: 'gray600', ls: -0.5, name: name + ' 본전 설명' }), X, 920);
 }
 side({
   X: 150, W: 500, logo: KAKAO_SVG, name: '카카오뱅크', right: false,
