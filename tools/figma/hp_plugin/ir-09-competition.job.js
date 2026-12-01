@@ -107,9 +107,9 @@ CX.forEach((x, i) => put(rect('카드 ' + (i + 1), CW, CH, paint('navy'), 24), x
   sticker('사장님 쪽 힘', 'blue500', x0 + 24, CY - 22, 3);
   center(put(T('개인사업자 대출 잔액 (2026년 6월 말)', { w: 'Medium', size: 16, color: 'white', ls: -0.5, rawFill: raw('#FFFFFF', 0.75), name: '카드1 기준' }), 0, CY + 46), x0 + CW / 2);
   const items = [['토스뱅크', 1.34, '#8C98B8', 'white'], ['케이뱅크', 3.30, '#C7D0FF', 'ink'], ['카카오뱅크', 3.69, '#FFE300', 'ink']];
-  const K = 62; // 반지름 = K × √(조)
+  const K = 50; // 반지름 = K × √(조), 원 넓이 ∝ 잔액
   const base = CY + 330;
-  const cxs = [x0 + 96, x0 + 262, x0 + 446];
+  const cxs = [x0 + 101, x0 + 240, x0 + 417];
   items.forEach(([k, v, hex, tc], j) => {
     const r = K * Math.sqrt(v);
     const e = figma.createEllipse(); e.name = '원 ' + k; e.resize(r * 2, r * 2); e.fills = raw(hex);
