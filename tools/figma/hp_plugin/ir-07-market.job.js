@@ -109,9 +109,18 @@ for (const q of SQ) {
 for (const q of SQ) {
   const top = BB - q.s;
   put(T(q.label, { w: 'Bold', size: 18, color: q.labelC, ls: 0, name: '네모 이름 ' + q.k }), BX + 28, top + 26);
-  put(T(q.sub, { size: 14, color: q.subC, opacity: q.k === 'SAM' ? 0.8 : null, lh: 20, ls: -0.5, name: '네모 설명 ' + q.k }), BX + 28, top + 54);
   const n = T(q.num, { w: 'Bold', size: q.numSize, color: q.numC, ls: -3, name: '네모 숫자 ' + q.k });
-  put(n, 0, top + 14); n.x = Math.round(BX + q.s - 28 - n.width);
+  const sb = T(q.sub, { size: 14, color: q.subC, opacity: q.k === 'SAM' ? 0.8 : null, lh: 20, ls: -0.5, name: '네모 설명 ' + q.k });
+  if (q.k === 'SOM') {
+    // 좁은 네모: 이름 아래에 숫자, 그 아래 설명 (왼쪽 정렬)
+    put(n, BX + 26, top + 54);
+    put(sb, BX + 28, top + 54 + n.height + 4);
+  } else {
+    // 레퍼런스처럼 숫자는 오른쪽 위, 설명은 숫자 아래 오른쪽 정렬
+    put(n, 0, top + 14); n.x = Math.round(BX + q.s - 28 - n.width);
+    sb.textAlignHorizontal = 'RIGHT';
+    put(sb, 0, top + 14 + n.height + 4); sb.x = Math.round(BX + q.s - 28 - sb.width);
+  }
 }
 { // 맨 안쪽 작은 네모: 은행 본전 927곳 (다음 수익 장으로 이어짐)
   const ss = 150, top = BB - ss;
