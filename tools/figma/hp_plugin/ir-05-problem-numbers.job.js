@@ -59,7 +59,7 @@ put(lead, X0, 846);
 const stats = [
   ['직원 쪽', 'E-9 근로자 중 한국어를 "잘" 읽는 사람', '20.8%'],
   ['사장님 쪽', '외국인과 일할 때 가장 큰 어려움 "의사소통"', '60.2%'],
-  ['현장', '직원이 있는 12곳 중, 명세서를 이체와 따로 보내는 곳', '12곳 모두'],
+  ['현장', '직원이 있는 12곳 중\n명세서를 이체와 따로 보내는 곳', '12곳 모두'],
 ];
 stats.forEach(([tag, label, num], i) => {
   const x = X0 + COLW * i;
@@ -74,7 +74,9 @@ stats.forEach(([tag, label, num], i) => {
 
 put(T('자료: 2025 이민자체류실태 및 고용조사(E-9 한국어 읽기), 중소기업중앙회 2026년 외국인력 고용 관련 종합애로 실태조사(외국인 고용 중소기업 1,204곳, 2026.11.16 발표, 복수 응답), 소상공인 인터뷰 14곳(2026.10.9)', {
   size: 12, color: 'gray400', ls: 0, name: '출처',
-}), 162, 1046);
+}), 940, 1034);
+// 왼쪽 캐릭터 그림 위로 지나가지 않게, 오른쪽 영역 안에서 두 줄로 접는다
+{ const srcT = nodes[nodes.length - 1]; srcT.resize(860, srcT.height); srcT.textAutoResize = 'HEIGHT'; }
 
 const g = figma.group(nodes, s5);
 g.name = GROUP;
