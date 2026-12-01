@@ -132,10 +132,9 @@ function side(o) {
     dot(right ? X : X + W, cy, 'white', lineKey, '카드 쪽 점');
   }
   // 본전
-  put(T('본전', { w: 'SemiBold', size: 18, color: 'gray600', ls: 0, name: name + ' 본전 글' }), X, 858);
   const n = T(be, { paper: true, size: 44, color: 'blue', ls: -2, name: name + ' 본전 숫자' });
-  put(n, X, 884);
-  put(T(beSub, { w: 'Medium', size: 17, color: 'gray600', ls: -0.5, name: name + ' 본전 설명' }), X + n.width + 14, 906);
+  put(n, X, 876);
+  put(T('이 쓰면 본전\n' + beSub, { w: 'Medium', size: 17, lh: 24, color: 'gray600', ls: -0.5, name: name + ' 본전 설명' }), X + n.width + 12, 880);
 }
 side({
   ZX: 150, logo: KAKAO_SVG, name: '카카오뱅크', zone: 'yellow50', badgeBg: 'yellow', badgeFg: 'ink', lineKey: 'amber', right: false,
