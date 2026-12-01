@@ -166,7 +166,8 @@ if (src) src.characters = '자료: 국가데이터처 2025 이민자체류실태
 const grid = figma.getSlideGrid().flat();
 const s3 = await figma.getNodeByIdAsync(SLIDE3);
 if (s3) s3.isSkippedSlide = true;
-const s5 = grid.find((s) => s.name === NEW_SLIDE);
+// 장 이름은 Figma가 순서 번호로 바꿔 버릴 수 있어, 이름 대신 차트 그룹이 들어 있는 장을 찾는다
+const s5 = grid.find((s) => s.name.startsWith(NEW_SLIDE) || s.children.some((c) => c.name === 'IR 배경 데이터 차트'));
 if (s5) s5.isSkippedSlide = true;
 
 return { group: g.id, nodes: nodes.length, hiddenCards: hidden, srcUpdated: !!src, skipped: [s3 && s3.id, s5 && s5.id] };
