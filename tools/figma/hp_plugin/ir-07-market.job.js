@@ -134,13 +134,7 @@ for (const q of SQ) {
 // ----- 오른쪽: 단계마다 한 칸 (흰 카드 + 꼬리표 + 분석 차트) -----
 const PX = 1060, PW = 720, PH = 212, PG = 14, PY0 = 296;
 const PY = [0, 1, 2].map((i) => PY0 + i * (PH + PG));
-{ // 은은한 모눈종이 배경 (오른쪽 영역)
-  // 변수에 묶은 색은 투명도가 무시되어 진하게 나온다 → 모눈은 변수 없이 옅은 색을 직접 칠한다
-  const GRID = [{ type: 'SOLID', color: rgb('#C7D0FF'), opacity: 0.35 }];
-  const GX0 = PX - 20, GX1 = PX + PW + 20, GY0 = PY0 - 16, GY1 = PY[2] + PH + 16, STEP = 24;
-  for (let x = GX0; x <= GX1; x += STEP) { const g = figma.createRectangle(); g.name = '모눈 세로'; g.resize(1, GY1 - GY0); g.fills = GRID; put(g, x, GY0); }
-  for (let y = GY0; y <= GY1; y += STEP) { const g = figma.createRectangle(); g.name = '모눈 가로'; g.resize(GX1 - GX0, 1); g.fills = GRID; put(g, GX0, y); }
-}
+// 모눈종이 배경은 2026.12.1 사용자 요청으로 뺐다 (흰 카드도 없음)
 function panel(i, key, title) {
   const tg = tagPill(key, TAG[key]); put(tg, PX + 24, PY[i] + 20);
   const t = T(title, { w: 'SemiBold', size: 17, color: 'ink', ls: -1, name: '칸 제목 ' + key });
