@@ -55,8 +55,9 @@
     function paint(key, opacity) {
       const [hex, vname] = C[key];
       let p = { type: 'SOLID', color: rgb(hex) };
-      if (opacity != null) p.opacity = opacity;
       if (vname && V[vname]) p = figma.variables.setBoundVariableForPaint(p, 'color', V[vname]);
+      // 변수에 묶으면 투명도가 1로 돌아가므로, 묶은 뒤에 투명도를 다시 준다
+      if (opacity != null) p = Object.assign({}, p, { opacity });
       return [p];
     }
 
@@ -213,7 +214,8 @@
       const cap = T('사업체 종사자 규모별 외국인 취업자 (천 명)', { size: 15, color: 'gray600', ls: 0, name: '축 설명' });
       put(cap, AX0, BASE + 50);
       let lx = AX1;
-      for (const [label, key] of [['2025.5', 'blue'], ['2024.5', 'blue200']].reverse()) {
+      // 오른쪽 끝부터 채우므로, 왼쪽에서 읽을 때 2024.5 → 2025.5 순서가 되게 2025.5를 먼저 놓는다
+      for (const [label, key] of [['2025.5', 'blue'], ['2024.5', 'blue200']]) {
         const t = T(label, { w: 'Medium', size: 15, color: 'gray600', ls: 0, name: '범례 ' + label });
         lx -= t.width;
         put(t, lx, BASE + 50);

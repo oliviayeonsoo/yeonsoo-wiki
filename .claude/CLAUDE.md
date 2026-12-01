@@ -31,6 +31,13 @@
   - 새 요소는 **이름을 붙인 그룹**으로 묶는다.
   - 기존 요소는 **지우지 말고 숨긴다**(`visible = false`).
   - 이 경로는 사용자 맥(로컬 세션)에서만 가능하다. 클라우드 세션에는 `~/Downloads`와 Figma 데스크톱이 없다.
+- **지금 `code.js`는 "Claude 브리지"다 (2026.12.1 확인).** 코드를 `code.js`에 덮어쓰지 않는다.
+  - 맥에서 `python3 ~/Downloads/hp_plugin/bridge_server.py`가 localhost:8765로 떠 있고, Figma에서 HP Add Slides를 한 번 실행해 두면 작은 창 "Claude 브리지"가 0.7초마다 작업을 가져간다.
+  - 작업 넣기: `~/Downloads/hp_plugin/jobs/<번호>_<이름>.js`. 본문은 async 함수 안에서 `figma`, `png`, `log`를 받아 실행되고 `return` 값이 `results/<번호>_<이름>.json`에 `{ok, result|error}`로 남는다. `figma.closePlugin()`은 쓰지 않는다. 번호는 기존 최댓값 다음.
+  - 첫 줄에 `figma.root.name`으로 대상 파일을 확인한다(IR 덱은 "[IR Pitch]"로 시작). IR 덱과 제출용 덱은 슬라이드 ID가 같다.
+  - 클라우드 세션에서는 Remote Control로 맥의 `yeonsu_wiki` 폴더를 붙이면 `_host`로 jobs에 파일을 넣고 결과를 읽을 수 있다.
+- Figma MCP(`use_figma`)로는 덱에 쓸 수 없다. 서버에 Pretendard, Paperlogy 글꼴이 없어서 글꼴 불러오기에서 멈춘다.
+- 색을 `2bank 컬러` 변수에 묶으면(`setBoundVariableForPaint`) paint의 투명도가 1로 돌아간다. 묶은 뒤에 `opacity`를 다시 넣는다.
 
 ### 2. 발표자 메모
 - `write_clipboard`로 내용을 넣는다 → 메모 칸 클릭 → `cmd+a` → `Backspace` → 상단 메뉴 **편집 > 붙여넣기** 클릭.
