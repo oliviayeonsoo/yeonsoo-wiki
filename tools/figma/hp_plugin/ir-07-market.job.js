@@ -15,7 +15,7 @@ await Promise.all([...['Regular', 'Medium', 'SemiBold', 'Bold'].map((st) => figm
 const C = {
   blue: ['#0114A7', '브랜드/blue-700'], blue200: ['#C7D0FF', '블루/blue-200'], blue50: ['#EEF1FF', '블루/blue-50'],
   yellow: ['#FFE300', '브랜드/yellow-400'], ink: ['#1E1E1E', '뉴트럴/ink'], gray600: ['#555555', '뉴트럴/gray-600'],
-  gray400: ['#A3A3A3', '뉴트럴/gray-400'], border: ['#E6E6E6', '뉴트럴/card-border'], bg: ['#FAFAFA', '뉴트럴/bg'],
+  gray400: ['#A3A3A3', '뉴트럴/gray-400'], line: ['#DCDCDC', '뉴트럴/line'], border: ['#E6E6E6', '뉴트럴/card-border'], bg: ['#FAFAFA', '뉴트럴/bg'],
   white: ['#FFFFFF', '뉴트럴/white'], navy: ['#0B1F4F', null],
 };
 const bank = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === '2bank 컬러');
@@ -56,6 +56,8 @@ s.fills = paint('bg');
   figma.setSlideGrid(grid.filter((row) => row.length));
 }
 for (const ch of s.children) if (ch.name === GROUP) { ch.visible = false; ch.name = GROUP + ' (이전)'; }
+// 실패한 실행이 남긴 낱개 조각(그룹 밖 요소)은 숨긴다
+for (const ch of s.children) if (ch.type !== 'GROUP' && ch.visible) { ch.visible = false; ch.name = ch.name + ' (실패 잔여)'; }
 
 const nodes = [];
 const put = (n, x, y) => { s.appendChild(n); n.x = x; n.y = y; nodes.push(n); return n; };
