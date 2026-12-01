@@ -3,7 +3,18 @@
 ## 공모전 덱 (Figma Slides)
 
 대상 파일: https://www.figma.com/slides/DVCAPusMwJrTZW1ASKYeed (예전 파일 oHm56PVa1mzuVZtl0KqXN4 는 쓰지 않는다)
+**IR(7분 피치) 덱 파일: https://www.figma.com/slides/8SeyuYQvRfvyJfh1jSeCeg** (2026.12.1 지정. 앞으로 IR 덱 제작은 여기서 한다. 위 파일은 제출용 발표자료)
 배경 자료: `docs/contest-2bank.md`, `docs/contest-2bank-plan.md`, `docs/contest-2bank-differentiation.md`, `docs/contest-2bank-market-sizing.md`
+피치 내용 총정리: Claude Doc "페이체크 피치 총정리" https://claude.ai/artifact/3zheYsGE5UwRLw5DSdfuUi (구글 드라이브 "피치 총정리 (2026.11.30)" 폴더에 복사본과 시각자료 13장)
+
+### IR 덱 파일에서 확인한 것 (2026.12.1 읽기 전용으로 확인)
+- 지금은 제출용 덱 20장을 복사해 둔 상태다(슬라이드 id도 같다, 예: 1장 `2350:1185`). 1920×1080, 한 줄(row) 구성.
+- 장 제목: **Paperlogy 7 Bold 32**, 색 `#0114A7`, 보통 가운데 정렬로 위쪽(y 약 110). 왼쪽 정렬 장도 있다.
+- 본문: Pretendard(Regular, Medium, SemiBold). 본문 글자색 `#1E1E1E`, `#191F28`, 보조 `#6B7684`, `#555555`.
+- 쪽번호: Pretendard Medium 14, `#A3A3A3`, 오른쪽 정렬, x 1820 y 1030, 두 자리("05").
+- 색 변수 컬렉션 "2bank 컬러": 브랜드/blue-700 `#0114A7`, 브랜드/yellow-400 `#FFE300`, 블루/blue-500 `#4262FF`, blue-200 `#C7D0FF`, blue-50 `#EEF1FF`, 옐로/yellow-50 `#FFF7CC`, yellow-900 `#5E4D00`, 뉴트럴/ink `#1E1E1E`, gray-600 `#555555`, gray-400 `#A3A3A3`, line `#DCDCDC`, card-border `#E6E6E6`, bg `#FAFAFA`, 상태/red-500 `#E5484D`, amber-600 `#B58A00`. 새 요소 색은 이 변수에 묶는다.
+- 실제로 가장 많이 쓰인 강조색은 `#0114A7`(제목, 강조)이고, 네이비 `#0B1F4F`와 단계색(`#8C98B8`, `#D9DEEA`)은 달력, 배경 같은 보조 요소에 쓰였다.
+- 3D 캐릭터(사장님, 외국인 직원) 일러스트와 폰 화면 목업이 이미 있다. 새 장에서 재사용한다.
 
 ### 0. 심사 관점 (2026.11.29 멘토링에서 확인)
 - 심사위원은 **투자심사역**이라고 생각하고 쓴다. 공모전이어도 창업 심사처럼 **사업성, 현실성, 실현 가능성**을 본다.
