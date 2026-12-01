@@ -68,110 +68,127 @@ const put = (n, x, y) => { s.appendChild(n); n.x = x; n.y = y; nodes.push(n); re
   put(st, 0, 166); st.x = Math.round(960 - st.width / 2);
 }
 
-// ---------- 레이아웃 (3차, FactSet 레퍼런스) ----------
-// 왼쪽: 왼쪽 아래를 맞춘 겹친 네모 3개 (넓이 ∝ 사람 수: 104.7만, 60만, E-9 28.7만) + 네모 윗선 높이의 숫자 라벨 + 대각선 점선 화살표
-// 오른쪽: 거품 차트 (가로 = 취업자 1년 새 증감 %, 세로 = 한국어 '잘함'이 아닌 비율 %, 연한 원 = 임금근로자, 진한 원 = '잘함'이 아닌 사람)
-//   데이터: tools/market/data/processed/demand_by_visa.csv (2025 이민자체류실태 및 고용조사), 유학생 증감은 공식 발표 +71.8%
-{
-  // 소제목 두 개 (레퍼런스처럼 각 칸 위에)
-  const h1 = T('시장 크기', { w: 'SemiBold', size: 22, color: 'blue', ls: -1, name: '왼쪽 소제목' });
-  put(h1, 162, 262);
-  const h2 = T('체류자격별 기회: 성장과 명세서 필요도', { w: 'SemiBold', size: 22, color: 'blue', ls: -1, name: '오른쪽 소제목' });
-  put(h2, 1010, 262);
+// ---------- 레이아웃 (4차): 왼쪽 = 네모를 겹친 TAM/SAM/SOM, 오른쪽 = 단계마다 데이터 분석 차트 한 칸씩 ----------
+// 오른쪽 차트는 저장소 tools/market/charts 의 분석 차트 모양을 따른다
+//   TAM: 체류자격별 외국인 취업자 (세로 막대, 2025.5, 만 명) / demand_by_visa.csv 취업자 열
+//   SAM: 1번 차트 모양, 체류자격별 한국어 읽기 못함/보통/잘함 100% 누적 가로 막대 / demand_by_visa.csv
+//   SOM: 2번 차트 모양, E-9 체류자 월별 추이 선 / e9_trend.csv (법무부)
+const TAG = { TAM: 'border', SAM: 'blue', SOM: 'yellow' };
+function tagPill(txt, key) {
+  const f = figma.createFrame();
+  s.appendChild(f);
+  f.name = '꼬리표 ' + txt;
+  f.layoutMode = 'HORIZONTAL'; f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'AUTO';
+  f.paddingLeft = f.paddingRight = 10; f.paddingTop = f.paddingBottom = 3; f.cornerRadius = 6;
+  f.fills = paint(key);
+  f.appendChild(T(txt, { w: 'Bold', size: 14, color: key === 'blue' ? 'white' : 'ink', ls: 0 }));
+  return f;
 }
-// ----- 왼쪽: 겹친 네모 -----
-const BX = 470, BB = 980, S1 = 480;
+// ----- 왼쪽: 겹친 네모 (넓이 ∝ 사람 수: 104.7만, 60만, E-9 28.7만) -----
+const BX = 410, BB = 964, S1 = 600;
 const SQ = [
-  { s: S1, fill: 'border', label: '전체 시장', num: '104.7만 명', sub: '외국인 임금근로자 (2025.5)\n급여만 한 해 20조 원 이상', numColor: 'gray600' },
-  { s: Math.round(S1 * Math.sqrt(60 / 104.7)), fill: 'blue', label: '유효 시장', num: '약 60만 명', sub: '한국어 명세서가 어려운 사람\n("못함"만 약 34만 명)', numColor: 'blue' },
-  { s: Math.round(S1 * Math.sqrt(28.7 / 104.7)), fill: 'yellow', label: '첫 목표 시장', num: '63,422곳', sub: '고용허가제 사업장\nE-9 28.7만 명, 곳당 4.52명', numColor: 'blue' },
+  { k: 'TAM', s: S1, fill: 'border', label: '전체 시장', num: '104.7만 명', sub: '외국인 임금근로자 (2025.5)\n급여만 한 해 20조 원 이상', numColor: 'gray600' },
+  { k: 'SAM', s: Math.round(S1 * Math.sqrt(60 / 104.7)), fill: 'blue', label: '유효 시장', num: '약 60만 명', sub: '한국어 명세서가 어려운 사람\n("못함"만 약 34만 명)', numColor: 'blue' },
+  { k: 'SOM', s: Math.round(S1 * Math.sqrt(28.7 / 104.7)), fill: 'yellow', label: '첫 목표 시장', num: '63,422곳', sub: '고용허가제 사업장\nE-9 28.7만 명, 곳당 4.52명', numColor: 'blue' },
 ];
 for (const q of SQ) {
   const r = figma.createRectangle();
-  r.name = '네모 ' + q.label;
+  r.name = '네모 ' + q.k;
   r.resize(q.s, q.s);
   r.fills = paint(q.fill);
   put(r, BX, BB - q.s);
+  // 네모 안 오른쪽 위에 TAM/SAM/SOM 큰 글자
+  const kt = T(q.k, { w: 'Bold', size: 28, color: q.fill === 'blue' ? 'white' : (q.fill === 'yellow' ? 'blue' : 'gray600'), ls: 0, name: '네모 글자 ' + q.k });
+  put(kt, 0, BB - q.s + 16); kt.x = Math.round(BX + q.s - 18 - kt.width);
 }
-SQ.forEach((q, i) => {
+SQ.forEach((q) => {
   const topY = BB - q.s;
-  // 네모 윗선에서 왼쪽으로 짧은 눈금선
-  const tick = figma.createRectangle(); tick.name = '눈금 ' + q.label; tick.resize(22, 1.5); tick.fills = paint('gray400');
-  put(tick, BX - 30, topY);
-  const n = T(q.num, { w: 'Bold', size: i === 2 ? 44 : 40, color: q.numColor, ls: -2, align: 'RIGHT', name: '숫자 ' + q.label });
-  put(n, 0, topY - 28); n.x = Math.round(BX - 40 - n.width);
-  const l = T(q.label, { w: 'Bold', size: 16, color: i === 2 ? 'blue' : 'gray600', ls: 0, align: 'RIGHT', name: '단계 ' + q.label });
-  put(l, 0, topY - 28 + n.height + 2); l.x = Math.round(BX - 40 - l.width);
-  const sb = T(q.sub, { w: 'Regular', size: 14, color: 'gray600', ls: -0.5, lh: 20, align: 'RIGHT', name: '설명 ' + q.label });
-  put(sb, 0, topY - 28 + n.height + 2 + l.height + 2); sb.x = Math.round(BX - 40 - sb.width);
+  const tick = figma.createRectangle(); tick.name = '눈금 ' + q.k; tick.resize(18, 1.5); tick.fills = paint('gray400');
+  put(tick, BX - 24, topY);
+  const n = T(q.num, { w: 'Bold', size: q.k === 'SOM' ? 40 : 36, color: q.numColor, ls: -2, align: 'RIGHT', name: '숫자 ' + q.k });
+  put(n, 0, topY - 24); n.x = Math.round(BX - 32 - n.width);
+  const l = T(q.k + '  ' + q.label, { w: 'Bold', size: 15, color: q.k === 'SOM' ? 'blue' : 'gray600', ls: 0, align: 'RIGHT', name: '단계 ' + q.k });
+  put(l, 0, topY - 24 + n.height + 2); l.x = Math.round(BX - 32 - l.width);
+  const sb = T(q.sub, { size: 13, color: 'gray600', ls: -0.5, lh: 19, align: 'RIGHT', name: '설명 ' + q.k });
+  put(sb, 0, topY - 24 + n.height + 2 + l.height + 2); sb.x = Math.round(BX - 32 - sb.width);
 });
-{
-  // 대각선 점선 화살표: 첫 목표 → 유효 → 전체 모서리를 지나 위로
-  const s3 = SQ[2].s, x0 = BX + s3 * 0.55, y0 = BB - s3 * 0.55, x1 = BX + S1 + 70, y1 = BB - S1 - 70;
-  const v = figma.createVector();
-  v.name = '넓혀 가는 방향';
-  v.vectorPaths = [{ windingRule: 'NONE', data: `M 0 ${(y0 - y1).toFixed(1)} L ${(x1 - x0).toFixed(1)} 0` }];
-  v.fills = []; v.strokes = paint('navy'); v.strokeWeight = 3; v.dashPattern = [10, 10]; v.strokeCap = 'ROUND';
-  put(v, x0, y1);
-  const head = figma.createVector();
-  head.name = '화살촉';
-  head.vectorPaths = [{ windingRule: 'NONZERO', data: 'M 0 0 L 20 0 L 20 20 Z' }];
-  head.fills = paint('navy'); head.strokes = [];
-  put(head, x1 - 18, y1 - 2);
+
+// ----- 오른쪽: 단계마다 한 칸 (흰 카드 + 꼬리표 + 분석 차트) -----
+const PX = 1060, PW = 720, PH = 212, PG = 14, PY0 = 296;
+const PY = [0, 1, 2].map((i) => PY0 + i * (PH + PG));
+function panel(i, key, title) {
+  const c = figma.createRectangle(); c.name = '칸 ' + key; c.resize(PW, PH); c.cornerRadius = 20;
+  c.fills = paint('white'); c.strokes = paint('border'); c.strokeWeight = 1; c.effects = shadow;
+  put(c, PX, PY[i]);
+  const tg = tagPill(key, TAG[key]); put(tg, PX + 24, PY[i] + 20);
+  const t = T(title, { w: 'SemiBold', size: 17, color: 'ink', ls: -1, name: '칸 제목 ' + key });
+  put(t, PX + 24 + tg.width + 10, PY[i] + 21);
 }
-// ----- 오른쪽: 거품 차트 -----
-{
-  const PX0 = 1090, PX1 = 1760, PY0 = 330, PY1 = 900;
-  const XMIN = -20, XMAX = 80, YMIN = 15, YMAX = 90;
-  const X = (v) => PX0 + (v - XMIN) / (XMAX - XMIN) * (PX1 - PX0);
-  const Y = (v) => PY1 - (v - YMIN) / (YMAX - YMIN) * (PY1 - PY0);
-  // 격자
-  for (const gx of [-20, 0, 20, 40, 60, 80]) {
-    const g = figma.createRectangle(); g.name = '세로 격자'; g.resize(1, PY1 - PY0); g.fills = paint(gx === 0 ? 'gray400' : 'border');
-    put(g, Math.round(X(gx)), PY0);
-    const t = T((gx > 0 ? '+' : '') + gx + '%', { size: 12, color: 'gray400', ls: 0, name: '가로 눈금' });
-    put(t, 0, PY1 + 8); t.x = Math.round(X(gx) - t.width / 2);
+{ // TAM: 체류자격별 외국인 취업자 (만 명, 2025.5)
+  panel(0, 'TAM', '체류자격별 외국인 취업자 (만 명, 2025.5)');
+  const D = [['E-9', 32.1], ['재외동포', 25.3], ['기타', 14.4], ['영주', 12.3], ['전문인력', 8.2], ['결혼이민', 7.7], ['유학생', 5.6], ['방문취업', 5.4]];
+  const x0 = PX + 30, x1 = PX + PW - 30, base = PY[0] + PH - 34, top = PY[0] + 74;
+  const slot = (x1 - x0) / D.length, bw = 34, sc = (base - top) / 32.1;
+  put((() => { const r = figma.createRectangle(); r.name = '바닥선'; r.resize(x1 - x0, 1); r.fills = paint('line'); return r; })(), x0, base);
+  D.forEach(([k, v], j) => {
+    const hi = j === 0, h = v * sc, bx = x0 + slot * j + (slot - bw) / 2;
+    const b = figma.createRectangle(); b.name = '막대 ' + k; b.resize(bw, h); b.topLeftRadius = b.topRightRadius = 5; b.fills = paint(hi ? 'blue' : 'line');
+    put(b, bx, base - h);
+    const vl = T(String(v), { w: hi ? 'Bold' : 'Medium', size: 13, color: hi ? 'blue' : 'gray600', ls: 0, name: '값 ' + k });
+    put(vl, 0, base - h - 18); vl.x = Math.round(bx + bw / 2 - vl.width / 2);
+    const kl = T(k, { w: hi ? 'Bold' : 'Medium', size: 12, color: hi ? 'blue' : 'gray600', ls: -1, name: '자격 ' + k });
+    put(kl, 0, base + 6); kl.x = Math.round(bx + bw / 2 - kl.width / 2);
+  });
+}
+{ // SAM: 한국어 읽기 수준 100% 누적 (1번 차트 모양)
+  panel(1, 'SAM', '체류자격별 한국어 읽기 수준 (%)');
+  const D = [['E-9', 44.8, 34.4, 20.8], ['기타', 59.9, 16.7, 23.4], ['전문인력', 38.1, 31.2, 30.7], ['재외동포', 14.1, 14.2, 71.8]];
+  const LW = 70, x0 = PX + 30 + LW, x1 = PX + PW - 120, BH = 22;
+  D.forEach(([k, a, b, c], j) => {
+    const y = PY[1] + 68 + j * 33, hi = j === 0;
+    put(T(k, { w: hi ? 'Bold' : 'Medium', size: 14, color: hi ? 'blue' : 'gray600', ls: 0, name: '읽기 자격 ' + k }), PX + 30, y + 2);
+    let x = x0;
+    for (const [v, key, nm] of [[a, 'blue', '못함'], [b, 'blue200', '보통'], [c, 'border', '잘함']]) {
+      const w = (x1 - x0) * v / 100;
+      const r = figma.createRectangle(); r.name = k + ' ' + nm; r.resize(w, BH); r.fills = paint(key);
+      put(r, x, y); x += w;
+    }
+    put(T('잘함 아님 ' + (Math.round((100 - c) * 10) / 10) + '%', { w: hi ? 'Bold' : 'Medium', size: 13, color: hi ? 'blue' : 'gray600', ls: 0, name: '읽기 값 ' + k }), x1 + 10, y + 3);
+  });
+  let lx = PX + PW - 30;
+  for (const [nm, key] of [['잘함', 'border'], ['보통', 'blue200'], ['못함', 'blue']]) {
+    const t = T(nm, { size: 12, color: 'gray600', ls: 0, name: '범례 ' + nm });
+    lx -= t.width; put(t, lx, PY[1] + 24);
+    lx -= 16; const r = figma.createRectangle(); r.name = '범례 칸 ' + nm; r.resize(11, 11); r.fills = paint(key); put(r, lx, PY[1] + 27);
+    lx -= 14;
   }
-  for (const gy of [20, 40, 60, 80]) {
-    const g = figma.createRectangle(); g.name = '가로 격자'; g.resize(PX1 - PX0, 1); g.fills = paint('border');
-    put(g, PX0, Math.round(Y(gy)));
-    const t = T(gy + '%', { size: 12, color: 'gray400', ls: 0, name: '세로 눈금' });
-    put(t, 0, Math.round(Y(gy) - 8)); t.x = Math.round(PX0 - 10 - t.width);
-  }
-  put(T('취업자 1년 새 증감 (2024.5 → 2025.5)', { w: 'Medium', size: 14, color: 'gray600', ls: 0, name: '가로축 이름' }), PX1 - 250, PY1 + 30);
-  const yl = T('한국어 "잘함"이 아닌 비율', { w: 'Medium', size: 14, color: 'gray600', ls: 0, name: '세로축 이름' });
-  put(yl, PX0 - 70, PY0 - 34); // E-9 라벨과 겹치지 않게 왼쪽으로
-  // [이름, 증감 %, '잘함' 아닌 %, 임금근로자(천 명), '잘함' 아닌 사람(천 명), 이름 위치]
-  const D = [
-    ['재외동포', -1.9, 28.2, 238.9, 67.4, 'r'],
-    ['영주', 17.1, 22.5, 116.1, 26.1, 'r'],
-    ['방문취업', -12.9, 39.3, 51.0, 20.0, 'r'],
-    ['결혼이민', 6.9, 56.4, 72.7, 41.0, 'r'],
-    ['전문인력', 26.2, 69.3, 77.4, 53.6, 'b'],
-    ['기타', 26.3, 76.6, 135.9, 104.1, 'r'],
-    ['유학생', 71.8, 64.2, 52.9, 33.9, 'l'],
-    ['E-9', 6.3, 79.2, 321.0, 254.2, 't'],
-  ];
-  const K = 4; // 반지름 = 4 × √(천 명)
-  for (const [k, gx, gy, all, need, pos] of D) {
-    const cx = X(gx), cy = Y(gy), ro = K * Math.sqrt(all), ri = K * Math.sqrt(need);
-    const hi = k === 'E-9';
-    const o = figma.createEllipse(); o.name = '거품 ' + k + ' 임금근로자'; o.resize(ro * 2, ro * 2); o.fills = paint('blue200', 0.55);
-    put(o, cx - ro, cy - ro);
-    const n = figma.createEllipse(); n.name = '거품 ' + k + ' 잘함 아님'; n.resize(ri * 2, ri * 2); n.fills = paint(hi ? 'blue' : 'navy', hi ? null : 0.75);
-    put(n, cx - ri, cy - ri);
-    const t = T(hi ? 'E-9 (핵심)' : k, { w: hi ? 'Bold' : 'SemiBold', size: hi ? 18 : 15, color: hi ? 'blue' : 'ink', ls: 0, name: '거품 이름 ' + k });
-    if (pos === 'r') put(t, Math.round(cx + ro + 6), Math.round(cy - t.height / 2));
-    if (pos === 'l') put(t, Math.round(cx - ro - 6 - t.width), Math.round(cy - t.height / 2));
-    if (pos === 't') put(t, Math.round(cx - t.width / 2), Math.round(cy - ro - t.height - 4));
-    if (pos === 'b') put(t, Math.round(cx - t.width / 2), Math.round(cy + ro + 4));
-  }
-  // 범례
-  const ly = PY1 + 62;
-  const l1 = figma.createEllipse(); l1.name = '범례 임금근로자'; l1.resize(16, 16); l1.fills = paint('blue200', 0.55); put(l1, PX0, ly);
-  put(T('임금근로자 수', { size: 14, color: 'gray600', ls: 0, name: '범례 글 1' }), PX0 + 22, ly - 1);
-  const l2 = figma.createEllipse(); l2.name = '범례 잘함 아님'; l2.resize(16, 16); l2.fills = paint('navy', 0.75); put(l2, PX0 + 140, ly);
-  put(T('한국어 "잘함"이 아닌 사람 수 (원 넓이 ∝ 사람 수)', { size: 14, color: 'gray600', ls: 0, name: '범례 글 2' }), PX0 + 162, ly - 1);
+}
+{ // SOM: E-9 체류자 월별 추이 (2번 차트 모양)
+  panel(2, 'SOM', 'E-9 체류자 (법무부, 월별, 만 명)');
+  const E9 = [218.2, 219.1, 220.8, 221.5, 223.4, 225.5, 229.8, 237.3, 245.5, 253.1, 261.8, 268.4, 266.6, 269.9, 277.5, 278.4, 285.7, 292.8, 297.7, 302.1, 305.9, 306.9, 303.1, 310.8, 317.6, 320.6, 325.5, 326.6, 326.0, 326.9, 329.9, 334.4, 334.8, 334.8, 336.9, 337.3, 336.3, 337.5, 338.5, 337.2, 339.8, 341.5, 341.7, 343.0, 342.2, 343.6, 344.2, 344.4, 348.1, 348.2, 347.9, 347.7, 350.1, 349.0, 350.4, 350.4, 349.7, 350.9];
+  const x0 = PX + 40, x1 = PX + PW - 110, yTop = PY[2] + 72, yBot = PY[2] + PH - 40;
+  const lo = 200, hi = 360;
+  const xs = (i) => x0 + (i / (E9.length - 1)) * (x1 - x0);
+  const ys = (v) => yBot - ((v - lo) / (hi - lo)) * (yBot - yTop);
+  for (const gv of [250, 300, 350]) { const g = figma.createRectangle(); g.name = '격자'; g.resize(x1 - x0, 1); g.fills = paint('border'); put(g, x0, Math.round(ys(gv))); }
+  const ox = x0, oy = Math.min(...E9.map(ys));
+  const path = 'M ' + E9.map((v, i) => `${(xs(i) - ox).toFixed(1)} ${(ys(v) - oy).toFixed(1)}`).join(' L ');
+  const area = figma.createVector(); area.name = 'E-9 면';
+  area.vectorPaths = [{ windingRule: 'NONZERO', data: `${path} L ${(x1 - ox).toFixed(1)} ${(yBot - oy).toFixed(1)} L 0 ${(yBot - oy).toFixed(1)} Z` }];
+  area.fills = [{ type: 'GRADIENT_LINEAR', gradientTransform: [[0, 1, 0], [-1, 0, 1]], gradientStops: [{ position: 0, color: { r: 1 / 255, g: 20 / 255, b: 167 / 255, a: 0.16 } }, { position: 1, color: { r: 1 / 255, g: 20 / 255, b: 167 / 255, a: 0 } }] }];
+  area.strokes = [];
+  put(area, ox, oy);
+  const ln = figma.createVector(); ln.name = 'E-9 선';
+  ln.vectorPaths = [{ windingRule: 'NONE', data: path }];
+  ln.fills = []; ln.strokes = paint('blue'); ln.strokeWeight = 3.5; ln.strokeCap = 'ROUND'; ln.strokeJoin = 'ROUND';
+  put(ln, ox, oy);
+  const last = { x: xs(E9.length - 1), y: ys(E9[E9.length - 1]) };
+  const dot = figma.createEllipse(); dot.name = 'E-9 끝점'; dot.resize(14, 14); dot.fills = paint('yellow'); dot.strokes = paint('blue'); dot.strokeWeight = 3;
+  put(dot, last.x - 7, last.y - 7);
+  put(T('21.8만', { w: 'SemiBold', size: 14, color: 'ink', ls: 0, name: 'E-9 시작 값' }), x0, ys(E9[0]) - 22);
+  put(T('35.1만', { w: 'Bold', size: 22, color: 'blue', ls: -1, name: 'E-9 끝 값' }), last.x + 14, last.y - 14);
+  put(T('2022.1', { size: 12, color: 'gray400', ls: 0, name: '시작 시점' }), x0, yBot + 6);
+  const e = T('2026.10', { size: 12, color: 'gray400', ls: 0, name: '끝 시점' }); put(e, 0, yBot + 6); e.x = Math.round(x1 - e.width);
 }
 
 // ---------- 출처 (맨 아래 한 줄) ----------
