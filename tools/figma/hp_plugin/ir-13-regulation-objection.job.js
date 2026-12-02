@@ -7,10 +7,10 @@
 //   기록 → 대출 심사: 신용정보법 제33조① 1호 (사장님이 신청한 대출)
 //   은행 서비스 전체: 은행법 제27조의2 부수업무, 시작 7일 전 신고
 // 근거: docs/contest-2bank-regulation.md 표와 각 절. 아래 한 줄은 대본 "은행은 체불을 판정하지 않고, 최종 확인은 사장님이 합니다."
-// 복제된 12장 그림은 지우지 않고 비교 부분만 숨긴다.
+// 복제된 12장 그림은 지우지 않고 비교 부분만 숨긴다. 태그는 말만 바꾼다(자리와 기울기 그대로).
 if (!figma.root.name.startsWith('[IR Pitch]')) throw new Error('IR 덱이 아님: ' + figma.root.name);
 
-const SRC12 = '6071:3985', G12 = 'IR 12 AI 의심 대응 그림', G13 = 'IR 13 규제 의심 대응 그림', P = '규제 본문 ';
+const G13 = 'IR 13 규제 의심 대응 그림', P = '규제 본문 ';
 const F = 'Pretendard', PAPER = { family: 'Paperlogy', style: '7 Bold' };
 await Promise.all([...['Regular', 'Medium', 'SemiBold', 'Bold'].map((st) => figma.loadFontAsync({ family: F, style: st })), figma.loadFontAsync(PAPER)]);
 const C = { yellow: ['#FFE300', '브랜드/yellow-400'], ink: ['#1E1E1E', '뉴트럴/ink'], navy: ['#0B1F4F', null], navy900: ['#071433', null] };
@@ -45,50 +45,20 @@ function emph(t, word, fills, style) {
 }
 
 // ---------- 복제된 장 찾기 ----------
+// 사용자가 12장을 복제한 뒤(6072:4061) 위쪽 글("Q. 법에는 안 걸리나요?", 부제)과 배경색을 직접 바꿨다. 그 글은 건드리지 않는다.
+// 12장의 비교는 사용자가 'Group 165'로 묶어 두었다. 그 그룹만 숨기고, 새 본문은 새 그룹으로 넣는다.
 const flat = figma.getSlideGrid().flat();
-const findG = (sl, name) => sl.children.find((ch) => ch.type === 'GROUP' && ch.name === name);
-let sl = flat.find((x) => findG(x, G13));
-if (!sl) {
-  const cands = flat.filter((x) => x.id !== SRC12 && findG(x, G12));
-  if (cands.length === 0) throw new Error('복제된 12장을 찾지 못함');
-  const i12 = flat.findIndex((x) => x.id === SRC12);
-  cands.sort((a, b) => Math.abs(flat.indexOf(a) - i12) - Math.abs(flat.indexOf(b) - i12));
-  sl = cands[0];
-  findG(sl, G12).name = G13;
-}
-const g = findG(sl, G13);
-const kids = () => g.findAll(() => true);
-const byName = (n) => g.findOne((x) => x.name === n);
-
-// 다시 실행하면 이전 본문 숨기기
-for (const n of g.children) if (n.name.startsWith(P) && n.visible) n.visible = false;
-// 12장의 비교 부분 숨기기
+let sl = flat.find((x) => x.children.some((ch) => ch.type === 'TEXT' && ch.characters.startsWith('Q. 법에는 안 걸리나요')));
+if (!sl) throw new Error('13장(Q. 법에는 안 걸리나요?)을 찾지 못함');
+const SLIDE_FILL = sl.fills;
 let hid = 0;
-for (const n of g.children) {
-  if (/^(열 이름|왼쪽 알약|오른쪽 알약|빨간 점|화살표|왼쪽 마지막 줄|오른쪽 마지막 줄)/.test(n.name) && n.visible) { n.visible = false; hid++; }
+for (const ch of sl.children) {
+  if (ch.type === 'GROUP' && ch.visible && ch.findOne((n) => n.name === '왼쪽 알약 1')) { ch.visible = false; ch.name = ch.name + ' (12장 비교, 숨김)'; hid++; }
+  if (ch.visible && ch.name.startsWith(G13)) { ch.visible = false; ch.name = G13 + ' (이전)'; }
 }
-
-// ---------- 위쪽 글 바꾸기 ----------
-function setText(name, str, size) {
-  const t = byName(name);
-  if (!t || t.type !== 'TEXT') throw new Error('글을 찾지 못함: ' + name);
-  const cx = t.x + t.width / 2;
-  const font = t.getRangeFontName(0, 1), fills = t.getRangeFills(0, 1);
-  t.characters = str;
-  t.setRangeFontName(0, str.length, font);
-  t.setRangeFills(0, str.length, fills);
-  if (size) t.fontSize = size;
-  return { t, cx };
-}
-setText('왼쪽 위 글', '의심 대응 02');
-{ const { t, cx } = setText('질문', '“은행이 이걸 해도 되나요?”'); t.x = Math.round(cx - t.width / 2); }
-{ const { t, cx } = setText('큰 문장', '새 규제 없이 지금 법으로 됩니다'); t.fills = W(1); emph(t, '지금 법으로', paint('yellow')); t.x = Math.round(cx - t.width / 2); }
-{
-  const { t, cx } = setText('둘째 문장', '돈과 정보가 지나는 길마다 조문 하나로 답합니다.');
-  t.fontName = { family: F, style: 'Regular' }; t.fills = W(0.88);
-  emph(t, '조문 하나', null, { family: F, style: 'Bold' });
-  t.x = Math.round(cx - t.width / 2);
-}
+const nodes = [];
+const g = { appendChild: (n) => { sl.appendChild(n); if (!nodes.includes(n)) nodes.push(n); } };
+const byName = (n) => sl.findOne((x) => x.name === n);
 
 // ---------- 아래 태그 말 바꾸기 (자리와 기울기는 그대로) ----------
 const tagWords = {
@@ -120,7 +90,7 @@ function pillNode(txt, o) {
   const t = T(txt, { w: o.w || 'SemiBold', size: o.size || 20, rawFill: o.textFill, ls: -0.5 });
   f.appendChild(t);
   if (o.minW) { f.primaryAxisSizingMode = 'FIXED'; f.resize(Math.max(o.minW, f.width), f.height); }
-  sl.appendChild(f); g.appendChild(f);
+  g.appendChild(f);
   return f;
 }
 const placeC = (n, cx, cy) => { n.x = Math.round(cx - n.width / 2); n.y = Math.round(cy - n.height / 2); return n; };
@@ -148,20 +118,20 @@ const BOX = { x: 250, y: 318, w: 1420, h: 372 };
   const r = figma.createRectangle(); r.name = P + '은행 서비스 테두리'; r.resize(BOX.w, BOX.h); r.cornerRadius = 36;
   r.fills = W(0.04); r.strokes = W(0.3); r.strokeWeight = 1.5; r.dashPattern = [8, 8];
   add(r, BOX.x, BOX.y);
-  const lab = pillNode('은행 서비스 전체', { fill: paint('navy'), stroke: W(0.3), textFill: W(0.85), w: 'SemiBold', size: 17, padX: 16, padY: 7, name: '테두리 이름' });
+  const lab = pillNode('은행 서비스 전체', { fill: SLIDE_FILL, stroke: W(0.3), textFill: W(0.85), w: 'SemiBold', size: 17, padX: 16, padY: 7, name: '테두리 이름' });
   lab.x = BOX.x + 40; lab.y = BOX.y - lab.height / 2;
   const law = lawPill('은행법 제27조의2 부수업무'); law.x = lab.x + lab.width + 12; law.y = BOX.y - law.height / 2;
   const cap = caption('시작 7일 전 금융위원회 신고'); cap.x = law.x + law.width + 14; cap.y = BOX.y - cap.height / 2;
   // 테두리 선이 글 뒤로 지나가지 않게 이름 뒤에 남색 바탕
-  const bg = figma.createRectangle(); bg.name = P + '테두리 이름 바탕'; bg.resize(cap.x + cap.width - lab.x + 24, 50); bg.fills = paint('navy');
+  const bg = figma.createRectangle(); bg.name = P + '테두리 이름 바탕'; bg.resize(cap.x + cap.width - lab.x + 24, 50); bg.fills = SLIDE_FILL;
   add(bg, lab.x - 12, BOX.y - 25);
-  for (const n of [lab, law, cap]) g.appendChild(n);
+  for (const n of [lab, law, cap]) { const i = nodes.indexOf(n); if (i >= 0) nodes.splice(i, 1); g.appendChild(n); }
 }
 
 // 세 주인공
 const NY = 452;
 const actor = (txt, cx, main) => placeC(pillNode(txt, main
-  ? { fill: W(1), textFill: paint('navy'), w: 'Bold', size: 28, padX: 40, padY: 18, minW: 230, name: '주인공 ' + txt }
+  ? { fill: W(1), textFill: SLIDE_FILL, w: 'Bold', size: 28, padX: 40, padY: 18, minW: 230, name: '주인공 ' + txt }
   : { fill: W(0.06), stroke: W(0.5), strokeW: 2, textFill: W(1), w: 'Bold', size: 28, padX: 40, padY: 18, minW: 230, name: '주인공 ' + txt }), cx, NY);
 const aOwner = actor('사장님', 430, false), aBank = actor('은행', 960, true), aWorker = actor('직원', 1490, false);
 
@@ -196,6 +166,8 @@ const LY = 610;
   g.appendChild(t); placeC(t, 960, 740);
 }
 
+const grp = figma.group(nodes, sl);
+grp.name = G13 + ' (본문)';
 await png(sl, 'ir13_reg', 0.8);
 const pos = figma.getSlideGrid().flat().findIndex((x) => x.id === sl.id) + 1;
-return { slide: sl.id, group: g.id, hiddenFrom12: hid, pos };
+return { slide: sl.id, group: grp.id, hiddenFrom12: hid, pos };
