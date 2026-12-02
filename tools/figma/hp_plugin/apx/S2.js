@@ -29,6 +29,7 @@ const card = figma.createFrame(); card.name = '설문 화면'; card.resize(CW, C
 card.fills = paint('white'); card.strokes = paint('border'); card.strokeWeight = 1;
 card.effects = [{ type: 'DROP_SHADOW', color: { r: 1 / 255, g: 20 / 255, b: 167 / 255, a: 0.10 }, offset: { x: 0, y: 18 }, radius: 44, spread: 0, visible: true, blendMode: 'NORMAL' }];
 const img = figma.createImage(figma.base64Decode(IMG_B64));
+out.imgSize = await img.getSizeAsync();
 const pic = figma.createRectangle(); pic.name = '설문 첫 화면'; pic.resize(CW, Math.round(CW * 1847 / 920));
 pic.fills = [{ type: 'IMAGE', imageHash: img.hash, scaleMode: 'FILL' }];
 card.appendChild(pic); pic.x = 0; pic.y = 0;
@@ -43,12 +44,13 @@ put(pill('실제 설문 화면', { fill: paint('white'), color: 'gray600', size:
 // 말풍선
 function bubble(txt, sub, x, y, w, o) {
   const f = figma.createFrame(); f.name = o.name; f.layoutMode = 'VERTICAL'; f.itemSpacing = 8;
-  f.primaryAxisSizingMode = 'AUTO'; f.counterAxisSizingMode = 'FIXED'; f.resize(w, 10);
+  f.counterAxisSizingMode = 'FIXED'; f.resize(w, 100);
   f.paddingLeft = f.paddingRight = 26; f.paddingTop = f.paddingBottom = 20; f.cornerRadius = 22; f.fills = paint(o.fill);
   f.effects = [{ type: 'DROP_SHADOW', color: { r: 1 / 255, g: 20 / 255, b: 167 / 255, a: 0.14 }, offset: { x: 0, y: 10 }, radius: 24, spread: 0, visible: true, blendMode: 'NORMAL' }];
   const t = T(txt, { w: o.w || 'SemiBold', size: o.size || 22, lh: o.lh || 34, color: o.color, ls: -0.5, width: w - 52, name: '말' });
   f.appendChild(t); t.layoutAlign = 'STRETCH';
   if (sub) { const s = T(sub, { w: 'Medium', size: 15, color: o.subColor, ls: -0.3, name: '누가' }); f.appendChild(s); }
+  f.primaryAxisSizingMode = 'AUTO';
   put(f, x, y);
   const tail = figma.createVector(); tail.name = '꼬리';
   tail.vectorPaths = [{ windingRule: 'NONZERO', data: o.tailLeft ? 'M 0 0 L 26 0 L 4 22 Z' : 'M 0 0 L 26 0 L 22 22 Z' }];
@@ -123,6 +125,8 @@ vline(1270, 300, 640, '결과 가운데 선');
 const src = put(T('자료: 페이체크 체험 설문 관리 화면 종합 결과(2026.11.30 접수 3곳, 3곳 모두 직접 사용, 서술 의견 없음). 표본이 작아 비율 대신 곳 수로 적었습니다. 의향 응답은 실제 이용, 은행 이동 실적과 다릅니다. 전체 7문항 집계는 부록 A14 이어서.', { size: 14, lh: 20, color: 'gray400', ls: 0, width: 1620, align: 'CENTER', name: '출처' }), 150, 0);
 src.y = 1040 - src.height;
 finish(G);
+out.bubbles = sl.findAll((n) => n.name.startsWith('말풍선') && n.visible).map((n) => [n.name, Math.round(n.height)]);
+await new Promise((r) => setTimeout(r, 1500));
 await png(sl, 'main_survey2', 0.6);
 const flat = figma.getSlideGrid().flat();
 out.id = sl.id; out.pos = flat.findIndex((s) => s.id === sl.id) + 1;
