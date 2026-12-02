@@ -48,13 +48,13 @@ function emph(t, word, fills, style) {
 
 // ---------- 장 만들기 (있으면 다시 쓰기) ----------
 // 장 이름은 Slides가 쪽번호로 바꿔 버리므로, 이 그림 그룹이 든 장을 찾는다. 첫 실행이 중간에 멈춰 남은 빈 장(6071:3985)이 있으면 그것을 쓴다.
-// 두 은행 적용안 장은 사용자가 복제해 id가 바뀌었다(6054:2231 → 6069:3512 등). 그래서 '폰 두 대' 그림 그룹이 든 장을 찾는다.
+// 두 은행 적용안 장은 사용자가 복제해 id가 바뀌었다(6054:2231 → 6069:3512 등). 그래서 '폰 두 대' 그림 그룹(사용자가 그룹을 풀었으면 카카오뱅크 폰)이 든 장을 찾는다.
 const flat0 = figma.getSlideGrid().flat();
 let sl = flat0.find((x) => x.children.some((ch) => ch.name.startsWith(G)));
 if (!sl) { const e = flat0.find((x) => x.id === '6071:3985'); if (e && e.children.length === 0) sl = e; }
 if (!sl) sl = figma.createSlide();
 sl.name = NAME;
-const twoBank = flat0.find((x) => x.id !== sl.id && x.children.some((ch) => ch.visible && ch.name === 'IR 두 은행 적용안 그림 (폰 두 대)'));
+const twoBank = flat0.find((x) => x.id !== sl.id && x.children.some((ch) => ch.visible && (ch.name === 'IR 두 은행 적용안 그림 (폰 두 대)' || ch.name === '카카오뱅크 폰 (카카오톡 알림톡)')));
 if (!twoBank) throw new Error('두 은행 적용안 장(폰 두 대 그림)을 찾지 못함');
 {
   const grid = figma.getSlideGrid().map((row) => row.filter((x) => x.id !== sl.id));
