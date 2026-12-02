@@ -7,7 +7,7 @@
 // 두 은행 적용안 장(6054:2231) 뒤, 그 뒤에 붙은 부록 장들 다음에 넣는다. 다시 실행하면 이전 그룹은 숨긴다.
 if (!figma.root.name.startsWith('[IR Pitch]')) throw new Error('IR 덱이 아님: ' + figma.root.name);
 
-const AFTER = '6054:2231', NAME = 'IR 12 의심 대응: AI', G = 'IR 12 AI 의심 대응 그림';
+const NAME = 'IR 12 의심 대응: AI', G = 'IR 12 AI 의심 대응 그림';
 const F = 'Pretendard', PAPER = { family: 'Paperlogy', style: '7 Bold' };
 await Promise.all([...['Regular', 'Medium', 'SemiBold', 'Bold'].map((st) => figma.loadFontAsync({ family: F, style: st })), figma.loadFontAsync(PAPER)]);
 const C = {
@@ -47,14 +47,21 @@ function emph(t, word, fills, style) {
 }
 
 // ---------- 장 만들기 (있으면 다시 쓰기) ----------
-let sl = figma.getSlideGrid().flat().find((x) => x.name === NAME);
-if (!sl) { sl = figma.createSlide(); sl.name = NAME; }
+// 장 이름은 Slides가 쪽번호로 바꿔 버리므로, 이 그림 그룹이 든 장을 찾는다. 첫 실행이 중간에 멈춰 남은 빈 장(6071:3985)이 있으면 그것을 쓴다.
+// 두 은행 적용안 장은 사용자가 복제해 id가 바뀌었다(6054:2231 → 6069:3512 등). 그래서 '폰 두 대' 그림 그룹이 든 장을 찾는다.
+const flat0 = figma.getSlideGrid().flat();
+let sl = flat0.find((x) => x.children.some((ch) => ch.name.startsWith(G)));
+if (!sl) { const e = flat0.find((x) => x.id === '6071:3985'); if (e && e.children.length === 0) sl = e; }
+if (!sl) sl = figma.createSlide();
+sl.name = NAME;
+const twoBank = flat0.find((x) => x.id !== sl.id && x.children.some((ch) => ch.visible && ch.name === 'IR 두 은행 적용안 그림 (폰 두 대)'));
+if (!twoBank) throw new Error('두 은행 적용안 장(폰 두 대 그림)을 찾지 못함');
 {
   const grid = figma.getSlideGrid().map((row) => row.filter((x) => x.id !== sl.id));
   let ri = -1, ci = -1;
-  grid.forEach((row, r) => row.forEach((x, c) => { if (x.id === AFTER) { ri = r; ci = c; } }));
+  grid.forEach((row, r) => row.forEach((x, c) => { if (x.id === twoBank.id) { ri = r; ci = c; } }));
   if (ri < 0) throw new Error('두 은행 적용안 장을 찾지 못함');
-  while (ci + 1 < grid[ri].length && grid[ri][ci + 1].isSkippedSlide && grid[ri][ci + 1].name.startsWith('부록')) ci++;
+  while (ci + 1 < grid[ri].length && grid[ri][ci + 1].isSkippedSlide) ci++;
   grid[ri].splice(ci + 1, 0, sl);
   figma.setSlideGrid(grid.filter((row) => row.length));
 }
@@ -163,4 +170,4 @@ const grp = figma.group(nodes, sl);
 grp.name = G;
 await png(sl, 'ir12_ai', 0.8);
 const flat = figma.getSlideGrid().flat();
-return { slide: sl.id, group: grp.id, pos: flat.findIndex((x) => x.id === sl.id) + 1, of: flat.length };
+return { after: twoBank.id, slide: sl.id, group: grp.id, pos: flat.findIndex((x) => x.id === sl.id) + 1, of: flat.length };
