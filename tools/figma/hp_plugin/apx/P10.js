@@ -12,7 +12,8 @@ const HIDE = ['2162:700', '2319:377', '2162:715', '2162:716', '2162:717', '2319:
 const oldQ = await figma.getNodeByIdAsync('2326:150');
 const qTexts = oldQ ? oldQ.findAll((n) => n.type === 'TEXT').map((n) => n.characters.trim()) : [];
 const headline = qTexts.find((t) => /^[“"]/.test(t) && t.length < 40);
-const who = qTexts.find((t) => /사장님/.test(t) && !/^[“"]/.test(t) && !/^※/.test(t) && t.length < 60);
+// 누가 한 말인지는 긴 인용 글의 마지막 줄(사장님 소개)에 들어 있다
+const who = qTexts.flatMap((t) => t.split('\n')).map((l) => l.trim()).find((l) => /사장님/.test(l) && !/^[“"]/.test(l) && !/^※/.test(l) && l.length < 60);
 const noteNode = oldQ ? oldQ.findAll((n) => n.type === 'TEXT' && /^\s*※/.test(n.characters))[0] : null;
 out.texts = qTexts.map((t) => t.slice(0, 50));
 out.headline = headline; out.who = who;
