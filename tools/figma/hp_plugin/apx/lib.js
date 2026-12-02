@@ -142,3 +142,26 @@ function header(title, sub) {
 function sectionTitle(txt, x, y, o = {}) { return put(T(txt, { w: 'Bold', size: o.size || 21, color: o.color || 'ink', ls: -1, name: '소제목 ' + txt }), x, y); }
 function source(txt) { const t = put(T(txt, { size: 13, lh: 19, color: 'gray400', ls: 0, width: 1620, name: '출처' }), 150, 0); t.y = 1048 - Math.round(t.height); return t; }
 function finish(G) { const g = figma.group(nodes, cur); g.name = G; return g; }
+
+// ------- 이어서 장 만들기: afterKey 장 바로 뒤에 새 장(건너뛰기)과 번호표를 만든다. 이미 있으면 그대로 돌려준다 -------
+async function apxAfter(key, afterKey, section) {
+  let sl = figma.getSlideGrid().flat().find((s) => s.getPluginData('apx') === key);
+  if (sl) return sl;
+  const prev = await apxSlide(afterKey);
+  sl = figma.createSlide(); sl.fills = paint('bg'); sl.setPluginData('apx', key);
+  const grid = figma.getSlideGrid().map((row) => row.filter((s) => s.id !== sl.id));
+  let ri = -1, ci = -1;
+  grid.forEach((row, r) => row.forEach((s, c) => { if (s.id === prev.id) { ri = r; ci = c; } }));
+  grid[ri].splice(ci + 1, 0, sl);
+  figma.setSlideGrid(grid.filter((row) => row.length));
+  sl.isSkippedSlide = true;
+  nodes = []; cur = sl;
+  const tag = put(pill(key.split('-')[0] + ' 이어서', { fill: paint('blue'), color: 'white', size: 20, padX: 16, padY: 6, name: '번호 ' + key }), 80, 52);
+  put(T(section, { w: 'SemiBold', size: 16, color: 'gray400', ls: -0.3, name: '번호 분류' }), 80 + tag.width + 12, 60);
+  figma.group(nodes, sl).name = 'IR 부록 번호표';
+  return sl;
+}
+function swatch(x, y, key, label) {
+  put(rect('범례 ' + label, 16, 16, paint(key), 4), x, y + 2);
+  return put(T(label, { w: 'Medium', size: 15, color: 'gray600', ls: -0.3, name: '범례 글 ' + label }), x + 24, y);
+}
