@@ -104,7 +104,7 @@ let kScreen;
   add(T('카카오뱅크', { w: 'Medium', size: 13, rawFill: raw('#1E1E1E', 0.75), ls: -0.5, name: '보낸 곳 이름' }), 66, 128);
   // 알림톡 말풍선
   const BX = 66, BY = 150, BW = 320;
-  const b = figma.createFrame(); b.name = '알림톡 말풍선'; b.resize(BW, 388); b.cornerRadius = 18; b.clipsContent = true; b.fills = paint('white');
+  const b = figma.createFrame(); b.name = '알림톡 말풍선'; b.resize(BW, 410); b.cornerRadius = 18; b.clipsContent = true; b.fills = paint('white');
   add(b, BX, BY);
   const bAdd = (n, x, y) => { b.appendChild(n); n.x = x; n.y = y; return n; };
   const head = figma.createRectangle(); head.name = '알림톡 머리'; head.resize(BW, 52); head.fills = paint('yellow'); bAdd(head, 0, 0);
@@ -120,12 +120,12 @@ let kScreen;
   bAdd(T('입금 확인 완료', { w: 'SemiBold', size: 16, color: 'blue', ls: -0.5, name: '입금 확인 완료' }), 46, 222);
   const b1 = figma.createRectangle(); b1.name = '버튼 명세서 보기'; b1.resize(BW - 40, 50); b1.cornerRadius = 10; b1.fills = raw('#F1F1F1'); bAdd(b1, 20, 258);
   const b1t = T('명세서 보기', { w: 'SemiBold', size: 17, color: 'ink', ls: -0.5, name: '명세서 보기' }); bAdd(b1t, 0, 258 + (50 - b1t.height) / 2); b1t.x = Math.round(BW / 2 - b1t.width / 2);
-  const b2 = figma.createRectangle(); b2.name = '버튼 외국인 통장'; b2.resize(BW - 40, 50); b2.cornerRadius = 10; b2.fills = paint('yellow'); bAdd(b2, 20, 318);
+  const b2 = figma.createRectangle(); b2.name = '버튼 외국인 통장'; b2.resize(BW - 40, 50); b2.cornerRadius = 10; b2.fills = paint('yellow'); bAdd(b2, 20, 340);
   const b2t = T('외국인 통장으로 월급 받기', { w: 'Bold', size: 17, color: 'ink', ls: -0.5, name: '외국인 통장으로 월급 받기' });
   const b2i = svgIcon(KAKAO_SVG, 22, '버튼 로고');
   const bw = b2i.width + 8 + b2t.width, bx0 = Math.round(BW / 2 - bw / 2);
-  bAdd(b2i, bx0, 318 + 14); bAdd(b2t, bx0 + b2i.width + 8, 318 + (50 - b2t.height) / 2);
-  add(T('오후 2:02', { w: 'Regular', size: 12, rawFill: raw('#1E1E1E', 0.55), ls: 0, name: '보낸 시각' }), BX + BW + 4, BY + 388 - 18);
+  bAdd(b2i, bx0, 340 + 14); bAdd(b2t, bx0 + b2i.width + 8, 340 + (50 - b2t.height) / 2);
+  add(T('오후 2:02', { w: 'Regular', size: 12, rawFill: raw('#1E1E1E', 0.55), ls: 0, name: '보낸 시각' }), BX + BW + 4, BY + 410 - 18);
   // 아래 입력창
   const bar = figma.createRectangle(); bar.name = '입력 바'; bar.resize(442, 70); bar.fills = paint('white'); add(bar, 0, 891);
   add(T('+', { w: 'Regular', size: 28, color: 'gray400', ls: 0, name: '더하기' }), 18, 905);
@@ -155,12 +155,12 @@ function floatCard(o) {
   if (o.dashed) { f.strokes = paint('amber'); f.strokeWeight = 2; f.dashPattern = [7, 5]; }
   put(f, o.x, o.y);
   const lab = T(o.label, { w: 'SemiBold', size: 14, color: o.labelColor, ls: -0.5, name: o.name + ' 머리' }); f.appendChild(lab); lab.x = 20; lab.y = 14;
-  const main = T(o.text, { w: 'Bold', size: 17, color: 'ink', ls: -0.5, name: o.name + ' 본문' }); f.appendChild(main); main.x = 20; main.y = 38;
+  const main = T(o.text, { w: 'Bold', size: 17, color: 'ink', ls: -0.5, width: o.w - 40, name: o.name + ' 본문' }); f.appendChild(main); main.x = 20; main.y = 38;
+  f.resize(o.w, 38 + main.height + 16);
   return f;
 }
-const fc1 = floatCard({ name: '떠 있는 카드 사장이지', x: 1100, y: 282, w: 290, h: 76, label: 'KT 사장이지 연동', labelColor: 'blue', text: '출퇴근 기록과 급여 계산값을 불러와요' });
-const fc5 = floatCard({ name: '떠 있는 카드 성실 지급', x: 1100, y: 852, w: 290, h: 76, label: '성실 지급 12개월째', labelColor: 'amber', text: '사업자 대출 금리 우대 대상이에요', dashed: true });
-for (const f of [fc1, fc5]) { const m = f.children[1]; if (m.width > f.width - 40) { m.resize(f.width - 40, m.height); m.textAutoResize = 'HEIGHT'; } }
+const fc1 = floatCard({ name: '떠 있는 카드 사장이지', x: 1020, y: 282, w: 320, h: 76, label: 'KT 사장이지 연동', labelColor: 'blue', text: '출퇴근 기록과 급여 계산값을 불러와요' });
+const fc5 = floatCard({ name: '떠 있는 카드 성실 지급', x: 1020, y: 852, w: 320, h: 76, label: '성실 지급 12개월째', labelColor: 'amber', text: '사업자 대출 금리 우대 대상이에요', dashed: true });
 
 // ---------- 옆 패널 + 점선 + 번호 배지 ----------
 function curve(x0, y0, x1, y1, stroke, name) {
