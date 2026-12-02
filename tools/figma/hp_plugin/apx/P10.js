@@ -12,7 +12,9 @@ const HIDE = ['2162:700', '2319:377', '2162:715', '2162:716', '2162:717', '2319:
 const oldQ = await figma.getNodeByIdAsync('2326:150');
 const qTexts = oldQ ? oldQ.findAll((n) => n.type === 'TEXT').map((n) => n.characters.trim()) : [];
 const headline = qTexts.find((t) => /^[“"]/.test(t) && t.length < 40);
-const who = qTexts.find((t) => /사장님/.test(t) && !/^[“"]/.test(t) && t.length < 40);
+const who = qTexts.find((t) => /사장님/.test(t) && !/^[“"]/.test(t) && !/^※/.test(t) && t.length < 60);
+const noteNode = oldQ ? oldQ.findAll((n) => n.type === 'TEXT' && /^\s*※/.test(n.characters))[0] : null;
+out.texts = qTexts.map((t) => t.slice(0, 50));
 out.headline = headline; out.who = who;
 if (!headline) throw new Error('인용 한 줄을 찾지 못함: ' + JSON.stringify(qTexts));
 out.hidden = [];
@@ -38,12 +40,19 @@ card(1250, 330, 520, '13곳 중 9곳', '“이체와 명세서가 함께 되면 
 card(1205, 560, 560, '13곳 중 바로 옮김 1곳', '“은행을 옮기려면 큰 이득이 있어야 하지 않을까요”');
 // 아래 한 줄 인용
 const BW = 640, BX = 960 - BW / 2, BY = 850;
-const hl = T(headline, { size: 26, color: 'white', align: 'CENTER', ls: -0.5, name: '인용 한 줄' });
+const hl = T(headline, { size: 26, color: 'white', align: 'CENTER', ls: 0, name: '인용 한 줄' });
 if (QF) hl.fontName = QF;
 const wt = who ? T(who, { w: 'Medium', size: 15, color: 'blue200', align: 'CENTER', ls: -0.3, name: '누가' }) : null;
 const BH = 26 + hl.height + (wt ? 10 + wt.height : 0) + 24;
 const box = rect('인용 박스', BW, BH, paint('blue'), 22); box.effects = SH(0.22, 12, 30); put(box, BX, BY);
 center(put(hl, 0, BY + 26), 960);
 if (wt) center(put(wt, 0, BY + 26 + hl.height + 10), 960);
+// 사진 속 인물 안내문(※)은 기존 글을 그대로 복제해 같은 자리에 둔다
+if (noteNode) {
+  const c = noteNode.clone(); c.visible = true; c.name = '안내문 (복제)';
+  const sx = sl.absoluteTransform[0][2], sy = sl.absoluteTransform[1][2];
+  put(c, noteNode.absoluteTransform[0][2] - sx, noteNode.absoluteTransform[1][2] - sy);
+  out.note = c.characters.slice(0, 40);
+}
 finish(G);
 await png(sl, 'p10_after', 0.6);
