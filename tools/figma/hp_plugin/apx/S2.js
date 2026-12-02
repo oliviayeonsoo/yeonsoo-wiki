@@ -39,7 +39,7 @@ const fade = rect('흐림 막', CW + 60, CH + 80, [{ type: 'GRADIENT_LINEAR', gr
   gradientStops: [{ position: 0, color: { r: 0.98, g: 0.98, b: 0.98, a: 0 } }, { position: 0.38, color: { r: 0.98, g: 0.98, b: 0.98, a: 0 } },
     { position: 0.78, color: { r: 0.98, g: 0.98, b: 0.98, a: 0.96 } }, { position: 1, color: { r: 0.98, g: 0.98, b: 0.98, a: 1 } }] }]);
 put(fade, CX - 30, CY);
-put(pill('실제 설문 화면', { fill: paint('white'), color: 'gray600', size: 14, padX: 12, padY: 5, stroke: paint('border'), name: '설문 화면 표시' }), CX + 18, CY + 18);
+put(pill('실제 설문 화면', { fill: paint('white'), color: 'gray600', size: 14, padX: 12, padY: 5, stroke: paint('border'), name: '설문 화면 표시' }), CX, CY - 46);
 
 // 말풍선
 function bubble(txt, sub, x, y, w, o) {
@@ -59,7 +59,7 @@ function bubble(txt, sub, x, y, w, o) {
 }
 const b1 = bubble('“카카오뱅크랑 케이뱅크에서 하는 거면\n신뢰되니까 당연히 하지”', '체험 설문에 참여한 사장님', CX - 10, 640, 470,
   { name: '말풍선 사장님 말', fill: 'blue', color: 'white', subColor: 'blue200', tailLeft: true });
-bubble('새 앱이 아니라, 믿는 은행이 해 주니까 쓴다', null, CX + 150, 640 + b1.height + 44, 340,
+bubble('새 앱이 아니라, 믿는 은행이 해 주니까 쓴다', null, CX + 60, 640 + b1.height + 44, 430,
   { name: '말풍선 인사이트', fill: 'yellow', color: 'ink', w: 'Bold', size: 18, lh: 26 });
 
 // ---------- 가운데, 오른쪽: 결과 4개 ----------
