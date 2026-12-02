@@ -22,13 +22,13 @@ const ys = [TOP, TOP];
 QA.forEach(([q, a, ref], i) => {
   const c = i < 6 ? 0 : 1, x = COLX[c];
   let y = ys[c];
-  put(T('Q', { w: 'Bold', size: 19, color: 'blue', ls: 0, name: 'Q ' + (i + 1) }), x, y);
-  const qt = put(T(q, { w: 'Bold', size: 19, color: 'ink', ls: -0.5, width: CW - 140, name: '질문 ' + (i + 1) }), x + 30, y);
+  put(T('Q', { w: 'Bold', size: 21, color: 'blue', ls: 0, name: 'Q ' + (i + 1) }), x, y);
+  const qt = put(T(q, { w: 'Bold', size: 21, color: 'ink', ls: -0.5, width: CW - 140, name: '질문 ' + (i + 1) }), x + 30, y);
   const rp = put(pill(ref, { fill: paint('blue50'), color: 'blue', size: 13, padX: 10, padY: 3, name: '참조 ' + ref }), 0, y + 1);
   rp.x = x + CW - rp.width;
-  const at = put(T(a, { w: 'Medium', size: 16, lh: 24, color: 'gray600', ls: -0.5, width: CW - 30, name: '답 ' + (i + 1) }), x + 30, y + qt.height + 8);
-  y += qt.height + 8 + at.height + 22;
-  if (!(i === 5 || i === 11)) hline(x, y - 11, CW, '질문 선');
+  const at = put(T(a, { w: 'Medium', size: 18, lh: 27, color: 'gray600', ls: -0.5, width: CW - 30, name: '답 ' + (i + 1) }), x + 30, y + qt.height + 8);
+  y += qt.height + 8 + at.height + 30;
+  if (!(i === 5 || i === 11)) hline(x, y - 15, CW, '질문 선');
   ys[c] = y;
 });
 vline(960, TOP, Math.max(ys[0], ys[1]) - TOP - 20, '가운데 선');
