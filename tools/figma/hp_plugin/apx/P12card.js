@@ -7,9 +7,13 @@ if (!old || !old.visible) throw new Error('설문 동의 카드 그룹이 없거
 const phone = await figma.getNodeByIdAsync('6077:2315');
 const src = await figma.getNodeByIdAsync('6077:2381');
 if (!src || !src.characters.startsWith('자료: 페이체크 체험 설문')) throw new Error('출처 줄이 예상과 다름');
-const sig = (p) => old.children.find((c) => c.name.startsWith(p));
-const ROWS = [['제주연고집', '지유근 사장님', sig('제주연고집')], ['메가커피내포 중앙점', '박신요 사장님', sig('메가커피')], ['HBC Coffee 성수점', '임준엽 사장님', sig('에이치비씨')]];
-if (ROWS.some((r) => !r[2])) throw new Error('서명 그림을 찾지 못함');
+// 그림 이름이 NFD(맥 파일명)일 수 있어 NFC로 맞춰 찾고, 못 찾으면 위에서부터 순서로 잡는다.
+const imgs = old.children.filter((c) => c.type === 'RECTANGLE' && c.fills && c.fills[0] && c.fills[0].type === 'IMAGE').sort((a, b) => a.y - b.y);
+const sig = (p, i) => old.children.find((c) => c.name.normalize('NFC').startsWith(p)) || imgs[i];
+// 앞선 실패한 작업이 남긴 조각이 있으면 지운다(이 작업이 만든 이름만).
+for (const ch of [...sl.children]) if (['카드', '서명선', '태그', '태그 글'].includes(ch.name) || /^(상호|이름|서명) /.test(ch.name)) ch.remove();
+const ROWS = [['제주연고집', '지유근 사장님', sig('제주연고집', 0)], ['메가커피내포 중앙점', '박신요 사장님', sig('메가커피', 1)], ['HBC Coffee 성수점', '임준엽 사장님', sig('에이치비씨', 2)]];
+if (ROWS.some((r) => !r[2])) throw new Error('서명 그림을 찾지 못함: ' + old.children.map((c) => c.name).join('/'));
 const G = '설문 동의 증명 카드 (정리)';
 begin(sl, G);
 const X = 132, Y = 712, W = 282, RH = 60, TOP = 38, H = TOP + RH * 3 + 10;
