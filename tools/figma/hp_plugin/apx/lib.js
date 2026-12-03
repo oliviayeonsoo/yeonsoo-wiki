@@ -27,11 +27,16 @@ const raw = (hex, opacity) => [{ type: 'SOLID', color: rgb(hex), opacity: opacit
 const NAVY60 = () => raw('#0B1F4F', 0.6);
 const comma = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
+// 부록 글자 키우기(2026.12.3 사용자 요청): SCALE_UP을 켜면 24 미만 글자를 키운다(20~23은 +2, 19 이하는 +3). 줄 높이도 같은 비율로.
+let SCALE_UP = false;
+const upSize = (s) => (!SCALE_UP || s >= 24 ? s : s + (s >= 20 ? 2 : 3));
 function T(str, o = {}) {
   const t = figma.createText();
   t.fontName = o.paper ? PAPER : { family: F, style: o.w || 'Regular' };
   t.characters = str;
-  t.fontSize = o.size || 18;
+  const s0 = o.size || 18, s1 = upSize(s0);
+  t.fontSize = s1;
+  if (o.lh) o = { ...o, lh: Math.round(o.lh * s1 / s0) };
   t.fills = o.rawFill || paint(o.color || 'ink');
   t.letterSpacing = { unit: 'PERCENT', value: o.ls == null ? -1 : o.ls };
   if (o.lh) t.lineHeight = { unit: 'PIXELS', value: o.lh };
