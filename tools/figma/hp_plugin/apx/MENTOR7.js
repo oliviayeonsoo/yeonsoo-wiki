@@ -71,7 +71,7 @@ let bx2; bank.forEach(([k, a, b], i) => {
 heads(X2 + KW, bx2);
 // 어떻게 가능한가: 이미 쓰는 이체 화면 + 모국어 명세서 → 광고비 없는 고객 접점
 {
-  const cy = 860;
+  const cy = 830;
   const circ = (x, d, fill, stroke, label, color, w, name) => {
     const c = put(figma.createEllipse(), x, cy - d / 2); c.resize(d, d); c.name = name; c.fills = fill; if (stroke) { c.strokes = stroke; c.strokeWeight = 1.5; }
     const t = put(T(label, { w, size: 16, lh: 23, color, ls: -0.5, align: 'CENTER', name: name + ' 글' }), 0, 0); center(t, x + d / 2); t.y = Math.round(cy - t.height / 2);
@@ -82,9 +82,9 @@ heads(X2 + KW, bx2);
   circ(x, 130, paint('blue50'), paint('blue200'), '모국어\n명세서', 'blue', 'SemiBold', '원 모국어 명세서'); x += 130;
   arrowR(x + 14, cy, x + 58, 'blue', '원 화살표'); x += 72;
   circ(x, 150, paint('blue'), null, '광고비 없는\n고객 접점', 'white', 'Bold', '원 고객 접점'); x += 150;
-  const sx = x + 28;
-  const pk = put(T('확장성', { w: 'Bold', size: 18, color: 'blue', ls: -0.5, name: '확장성 키' }), sx, cy - 40);
-  put(T(wrap(scale, { w: 'Medium', size: 15, lh: 23, ls: -0.5 }, X2 + W2 - sx), { w: 'Medium', size: 15, lh: 23, color: 'gray600', ls: -0.5, name: '확장성 글' }), sx, pk.y + pk.height + 8);
+  const ky = cy + 75 + 26;
+  const pk = put(T('확장성', { w: 'Bold', size: 18, color: 'blue', ls: -0.5, name: '확장성 키' }), X2, ky);
+  const st = put(T(scale, { w: 'Medium', size: 16, color: 'gray600', ls: -0.5, name: '확장성 글' }), X2 + KW, 0); st.y = Math.round(pk.y + pk.height / 2 - st.height / 2);
 }
 finish(NEW);
 const g = s1.findOne((n) => n.name === NEW);
