@@ -66,16 +66,16 @@ const costs = [17253, 2153];
 txt.k.forEach(([lab, val], i) => {
   const y = 474 + i * 62;
   put(T(lab, { w: 'Medium', size: 14, color: 'gray600', ls: -0.5, name: '비용 항목 ' + i }), X2, y);
-  const w = Math.max(24, Math.round(300 * costs[i] / costs[0]));
+  const w = Math.max(24, Math.round(270 * costs[i] / costs[0]));
   put(rect('비용 막대 ' + i, w, 24, paint(i ? 'blue' : 'gray400'), 6), X2, y + 24);
   const tv = put(T(val, { w: 'Bold', size: 18, color: i ? 'blue' : 'ink', ls: -0.5, name: '비용 값 ' + i }), X2 + w + 12, 0); tv.y = y + 36 - Math.round(tv.height / 2);
 });
 { // 사장님 1명 → 직원 약 4.5명 (오른쪽)
-  const x = X2 + 400, y = 478;
+  const x = X2 + 410, y = 478;
   dot(x, y, 44, 'blue', '사장님 점');
   const bt = put(T('사장님', { w: 'Bold', size: 11, color: 'white', ls: -0.5, name: '사장님 글' }), 0, 0); center(bt, x + 22); bt.y = y + 22 - Math.round(bt.height / 2);
   arrowR(x + 52, y + 22, x + 82, 'blue', '사장님 직원 화살표');
-  for (let i = 0; i < 5; i++) { const d = dot(x + 92 + i * 34, y + 6, 32, 'blue500', '직원 점 ' + (i + 1)); if (i === 4) d.opacity = 0.45; }
+  for (let i = 0; i < 5; i++) { const d = dot(x + 92 + i * 30, y + 8, 28, 'blue500', '직원 점 ' + (i + 1)); if (i === 4) d.opacity = 0.45; }
   const nn = put(T(txt.n, { w: 'Bold', size: 32, color: 'blue', ls: -2, name: '직원 수' }), x, y + 58);
   put(T(txt.nd, { w: 'Medium', size: 13, lh: 20, color: 'gray600', ls: -0.5, name: '직원 수 설명' }), x, nn.y + nn.height + 4);
 }
@@ -97,5 +97,5 @@ for (let i = 0; i < 2; i++) card(3 + i, X2 + i * (cw2 + 14), 872, cw2, 118, fals
 finish('멘토링 1장 기대 효과 (다시)');
 out.over = s1.findAll((n) => n.name.startsWith('핵심 가치 설명 ')).map((t) => { const k = t.name.slice(9); const bg = s1.findOne((m) => m.name === '핵심 가치 바탕 ' + k); return [k, Math.round(bg.y + bg.height - (t.y + t.height))]; });
 const right = (nm) => { const n = s1.findOne((m) => m.name === nm && m.visible); return n ? Math.round(n.x + n.width) : null; };
-out.rightEdges = { d1: right('단 설명 고객 관점'), d2: right('단 설명 은행 관점'), nd: right('직원 수 설명'), k1: right('비용 값 0'), u: right('이해 항목') };
+out.rightEdges = { d1: right('단 설명 고객 관점'), d2: right('단 설명 은행 관점'), nd: right('직원 수 설명'), k1: right('비용 값 0'), p: right('직원 점 5'), u: right('이해 항목') };
 await png(s1, 'mentor_s1d', 1);
