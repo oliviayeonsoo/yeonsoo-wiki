@@ -15,5 +15,7 @@ await set('단 설명 고객 관점', '사장님은 이체 한 번으로 모국�
 out.body = [Math.round(body.y + body.height)];
 // 기존 서비스 블록이 늘어난 줄 수만큼 겹치지 않는지 확인
 const why = s1.findOne((n) => n.name === '기존 서비스 한 줄'), bar0 = s1.findOne((n) => n.name === '기존 서비스 막대 토스 급여명세서');
-out.gap = Math.round(bar0.y - (why.y + why.height));
+const d = Math.round(why.y + why.height + 18 - bar0.y);
+if (d > 0) for (const n of s1.findAll((n) => /^(기존 서비스 막대|서비스 |방식 )/.test(n.name))) n.y += d;
+out.shift = d;
 await png(s1, 'mentor_s1b', 1);
