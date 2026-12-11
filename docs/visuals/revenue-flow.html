@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;width:1920px;height:1080px;background:#fff;font-family:Pretendard}
+svg text{font-family:Pretendard}
+</style></head><body>
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="gw" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4E9FF"/></radialGradient>
+ <radialGradient id="gb" cx="40%" cy="30%" r="80%"><stop offset="0" stop-color="#2F43D9"/><stop offset="1" stop-color="#0114A7"/></radialGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="18" flood-color="#0114A7" flood-opacity="0.16"/></filter>
+ <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4262FF"/></marker>
+</defs>
+<text x="960" y="120" text-anchor="middle" font-size="48" font-weight="700" fill="#0114A7">두 은행의 사장님 점유율만큼 가져오면</text>
+
+<!-- node 1 -->
+<circle cx="330" cy="370" r="150" fill="#F1F2F5"/>
+<text x="330" y="345" text-anchor="middle" font-size="24" font-weight="600" fill="#6B7684">고용허가제 사업장</text>
+<text x="330" y="405" text-anchor="middle" font-size="52" font-weight="700" fill="#555555">63,422곳</text>
+
+<line x1="500" y1="370" x2="740" y2="370" stroke="#4262FF" stroke-width="3" marker-end="url(#ar)"/>
+<text x="620" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#0114A7">× 20.6%</text>
+<text x="620" y="410" text-anchor="middle" font-size="19" font-weight="500" fill="#6B7684">두 은행 평균</text>
+<text x="620" y="436" text-anchor="middle" font-size="19" font-weight="500" fill="#6B7684">사장님 점유율</text>
+
+<!-- node 2 -->
+<circle cx="930" cy="370" r="170" fill="url(#gb)" filter="url(#sh)"/>
+<text x="930" y="340" text-anchor="middle" font-size="26" font-weight="600" fill="#C7D0FF">사장님 고객</text>
+<text x="930" y="408" text-anchor="middle" font-size="62" font-weight="700" fill="#FFFFFF">13,065명</text>
+
+<line x1="1120" y1="370" x2="1360" y2="370" stroke="#4262FF" stroke-width="3" marker-end="url(#ar)"/>
+<text x="1240" y="340" text-anchor="middle" font-size="26" font-weight="700" fill="#0114A7">× 4.52명</text>
+<text x="1240" y="410" text-anchor="middle" font-size="19" font-weight="500" fill="#6B7684">사업장당</text>
+<text x="1240" y="436" text-anchor="middle" font-size="19" font-weight="500" fill="#6B7684">E-9 근로자</text>
+
+<!-- node 3 -->
+<circle cx="1570" cy="370" r="190" fill="url(#gw)" stroke="#C7D0FF" stroke-width="2" filter="url(#sh)"/>
+<text x="1570" y="340" text-anchor="middle" font-size="26" font-weight="600" fill="#4262FF">외국인 고객</text>
+<text x="1570" y="408" text-anchor="middle" font-size="62" font-weight="700" fill="#1E1E1E">59,054명</text>
+
+<!-- results -->
+<line x1="160" y1="640" x2="1760" y2="640" stroke="#E6E6E6" stroke-width="2"/>
+<g font-weight="700">
+ <text x="400" y="730" text-anchor="middle" font-size="26" font-weight="600" fill="#6B7684">사장님 대출</text>
+ <rect x="268" y="760" width="264" height="84" fill="#FFE300"/>
+ <text x="400" y="826" text-anchor="middle" font-size="66" fill="#1E1E1E">310억</text>
+ <text x="400" y="890" text-anchor="middle" font-size="20" font-weight="500" fill="#6B7684">13,065명 × 평균 대출 237만</text>
+
+ <text x="960" y="730" text-anchor="middle" font-size="26" font-weight="600" fill="#6B7684">매달 들어오는 월급</text>
+ <text x="960" y="826" text-anchor="middle" font-size="66" fill="#1E1E1E">1,654억</text>
+ <text x="960" y="890" text-anchor="middle" font-size="20" font-weight="500" fill="#6B7684">59,054명 × E-9 월급 280.1만</text>
+
+ <text x="1520" y="730" text-anchor="middle" font-size="26" font-weight="600" fill="#6B7684">예치금 (월 평균 잔액)</text>
+ <text x="1520" y="826" text-anchor="middle" font-size="66" fill="#1E1E1E">140억</text>
+ <text x="1520" y="890" text-anchor="middle" font-size="20" font-weight="500" fill="#6B7684">월급 1,654억 ÷ 회전율 23.6 × 2 (사업자 계좌, 직원 통장)</text>
+</g>
+<line x1="680" y1="700" x2="680" y2="900" stroke="#E6E6E6" stroke-width="2"/>
+<line x1="1240" y1="700" x2="1240" y2="900" stroke="#E6E6E6" stroke-width="2"/>
+
+<text x="120" y="1010" font-size="17" fill="#A3A3A3">사업장과 E-9: 고용행정통계 2026년 3분기(286,884명 ÷ 63,422곳)  |  점유율: 카카오뱅크 사장님 고객 170만(2026.11), 케이뱅크 200만(2025.9) ÷ 개인사업자 897만, 평균  |  평균 대출: 카카오뱅크 개인사업자 대출 4조 360억 ÷ 170만</text>
+<text x="120" y="1038" font-size="17" fill="#A3A3A3">E-9 월급 280.1만: 외국인 고용조사 임금 구간별 비중 × 대표값  |  회전율: 한국은행 요구불예금 회전율 2025.12  |  가정은 점유율 하나</text>
+</svg></body></html>
